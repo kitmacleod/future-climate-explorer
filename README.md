@@ -1,6 +1,6 @@
 # Future climate explorer
 
-Pick a town, choose a level of global warming, and see which place has that climate today.
+Pick a town or city, choose a level of global warming, and see which place has that climate today.
 
 **Website: [kitmacleod.github.io/future-climate-explorer](https://kitmacleod.github.io/future-climate-explorer/)**
 
@@ -10,7 +10,7 @@ Pick a town, choose a level of global warming, and see which place has that clim
 
 ## What is here
 
-- `uk/`: 2,566 UK towns and 163 towns in Ireland, matched to 207 UK towns and 766 places in the rest of Europe.
+- `uk/`: 2,566 towns and cities in the UK and 163 in Ireland, matched to 207 UK towns and cities and 766 places in the rest of Europe.
 - `europe/`: 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
 - `pipeline/`: the scripts that make the data files in the other two folders.
 - `tests/`: checks that run before anything is published.
@@ -44,7 +44,7 @@ Checked on 23 December 2026. Limits and prices can change, so follow the links b
 
 **Keeping it that way:**
 
-- Keep downloads small. Each visitor should load only the data for their area, as the UK app does with `uk/cells/`. This matters most if many more European towns are added.
+- Keep downloads small. Each visitor should load only the data for their area, as the UK app does with `uk/cells/`. This matters most if many more European towns and cities are added.
 - If traffic gets near the limit, the same files can move to another host. On Cloudflare Pages, [requests for files like these are free and unlimited](https://developers.cloudflare.com/pages/functions/pricing/).
 - A web address of its own would keep links working after a move. Set it up before sharing the site widely.
 
@@ -64,7 +64,7 @@ The account's code, `future-climate`, is set in `visits.js`. It is not a secret,
 | File | What it checks |
 |---|---|
 | `tests/core.test.js` | The matching calculation, against small examples worked out by hand |
-| `tests/data.test.js` | Every town has a complete, plausible record, and the numbers quoted in the text match the data |
+| `tests/data.test.js` | Every town and city has a complete, plausible record, and the numbers quoted in the text match the data |
 | `tests/results.test.js` | Known answers, such as La Rochelle for London, and the number of loose matches |
 | `tests/site.test.js` | Both apps in Chrome, on a desktop and on phones: search, time, map, methodology, choosing one model and counting visits |
 
@@ -97,10 +97,10 @@ Credit for E-OBS_EU: we acknowledge the E-OBS dataset and the data providers in 
 
 ## Method
 
-1. Take 1991–2020 monthly averages of daily high, daily low and rainfall for the town.
+1. Take 1991–2020 monthly averages of daily high, daily low and rainfall for the town or city.
 2. For each UKCP18 version, add its change for the 20 years when the world reaches the chosen warming level.
 3. Group the middle of the versions into four seasons, giving 12 numbers.
-4. Compare with every other place today. Divide each difference by the town's normal year-to-year variation, and take the root mean square.
+4. Compare with every other place today. Divide each difference by the normal year-to-year variation there, and take the root mean square.
 5. The smallest gap wins. Below 0.6 is a close match, up to 1.0 a fair one, and above 1.0 a loose one.
 6. The closest place always leads. If a better-known place is almost level, the app mentions it as almost as close. Almost level means a gap no more than 0.05 larger, in the same band. Better known means at least 200,000 people and at least twice the population of the closest place.
 

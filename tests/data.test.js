@@ -47,9 +47,9 @@ test('numbers quoted on the pages match the data', () => {
   const n = x => x.toLocaleString('en-GB'), has = (f, s) => assert.ok(text(f).includes(s), `${f} should say "${s}"`);
   const home = uk.pool.filter(p => p.c === 'UK').length, ie = uk.homes.filter(h => h.r === 'Ireland').length;
   const south = europe.pool.filter(p => ['Morocco', 'Algeria', 'Tunisia', 'Libya', 'Egypt', 'Turkey', 'Israel', 'Lebanon', 'Syria', 'Jordan'].includes(p.c)).length;
-  for (const f of ['uk/methodology.html', 'europe/methodology.html']) { has(f, `compares ${n(uk.pool.length)} places: ${home} UK towns and ${uk.pool.length - home} elsewhere in Europe`); has(f, `compares ${n(europe.pool.length)}, including ${south} in North Africa`); }
+  for (const f of ['uk/methodology.html', 'europe/methodology.html']) { has(f, `compares ${n(uk.pool.length)} places: ${home} UK towns and cities and ${uk.pool.length - home} elsewhere in Europe`); has(f, `compares ${n(europe.pool.length)}, including ${south} in North Africa`); }
   has('index.qmd', `${n(uk.homes.length)} towns and cities`); has('index.qmd', `${europe.homes.length} large cities`); has('europe/index.html', `${europe.homes.length} large cities`);
-  has('README.md', `${n(uk.homes.length - ie)} UK towns and ${ie} towns in Ireland`);
+  has('README.md', `${n(uk.homes.length - ie)} towns and cities in the UK and ${ie} in Ireland`);
 });
 test('both apps carry the same methodology', () => assert.equal(text('uk/methodology.html'), text('europe/methodology.html')));
 

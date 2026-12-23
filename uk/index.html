@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>UK and Ireland future climate explorer</title>
-<meta name="claude:search" content="An interactive explorer of future climate for towns in the UK and Ireland. Pick a town and a level of global warming, and a map shows which place in Britain or Europe has a similar climate today, with charts of monthly temperature and rainfall. Also known as a climate analogue or climate twin tool. Deep teal map with coral markers.">
+<meta name="claude:search" content="An interactive explorer of future climate for towns and cities in the UK and Ireland. Pick a town or city and a level of global warming, and a map shows which place in Britain or Europe has a similar climate today, with charts of monthly temperature and rainfall. Also known as a climate analogue or climate twin tool. Deep teal map with coral markers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -70,7 +70,7 @@ footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{m
 <details><summary>See the numbers</summary><div class="scroll" id="tab"></div></details></div></section>
 <section><div class="wrap"><h2>What a match can’t tell you</h2><div class="limits">
 <div><h3>It compares averages, not extremes</h3><p>The match uses normal temperatures and rainfall by season. Heatwaves, cloudbursts and droughts do most of the damage, so look at the hot days as well as the match.</p></div>
-<div><h3>The rest of the place stays put</h3><p>Day length, soils, hills, buildings and flood defences don’t move. A town with London’s temperatures won’t have homes or services built for them.</p></div>
+<div><h3>The rest of the place stays put</h3><p>Day length, soils, hills, buildings and flood defences don’t move. A place with London’s temperatures won’t have homes or services built for them.</p></div>
 <div><h3>It isn’t a forecast for a year</h3><p>These are long-term averages. Any single year can still be cold or wet. Later dates depend most on how much more greenhouse gas the world emits.</p></div></div></div></section>
 </main>
 <footer><div class="wrap"><h2>Methodology and data</h2>
@@ -122,7 +122,7 @@ function off(mid, m, sd) {
 async function render() {
   const A = find(state.a, state.ar), lv = state.lv;
   const me = ++turn; let home;
-  try { home = await cellOf(A); } catch (e) { if (me === turn) $('head').textContent = `The records for ${A.n} didn’t load. Check your connection and pick the town again.`; return; }
+  try { home = await cellOf(A); } catch (e) { if (me === turn) $('head').textContent = `The records for ${A.n} didn’t load. Check your connection and pick the place again.`; return; }
   if (me !== turn) return;                 // a newer choice has been made
   const uk = Climate.ukcp(home, lv), runs = [...uk, ...Climate.world(W, home, A.lat, A.lon, lv)], now = Climate.today(home);
   // the answer comes from the middle of the Met Office versions, unless one model has been chosen
@@ -163,7 +163,7 @@ async function render() {
   $('figs').innerHTML = fig('Summer days', 0, S4[2]) + fig('Winter nights', 1, S4[0]) + fig('Summer rain', 2, S4[2], 1) + fig('Winter rain', 2, S4[0], 1);
   const li = Climate.LEVELS.indexOf(lv) * 3 + 3, days = x => x < 1 ? 'Under 1' : String(Math.round(x)), deg = x => x.toFixed(0) + '°C';
   const ex = (t, a, f, u) => { const lo = f(a[li]), hi = f(a[li + 2]), z = f(a[1]), v = f(a[li + 1]); return `<div>${t}<strong>${z === v ? v : `${z} → ${v}`}</strong><small>${lo === hi ? `All Met Office versions agree.` : `Met Office range: ${lo.toLowerCase().replace('c', 'C')} to ${hi.toLowerCase().replace('c', 'C')}.`}${u}</small></div>`; };
-  $('ext').innerHTML = !home.hot ? '<p class="soft" style="grid-column:1/-1">These figures come from a UK dataset, so they aren’t available for towns in Ireland.</p>' : ex('Days a year above 30°C', home.hot, days, '') + ex('Hottest day of a typical summer', home.top, deg, '') + ex('Days a year with frost', home.frost, days, '') + (one ? '<p class="soft" style="grid-column:1/-1">We don’t have these three figures for single models, so they still use 12 Met Office versions together.</p>' : '');
+  $('ext').innerHTML = !home.hot ? '<p class="soft" style="grid-column:1/-1">These figures come from a UK dataset, so they aren’t available for towns and cities in Ireland.</p>' : ex('Days a year above 30°C', home.hot, days, '') + ex('Hottest day of a typical summer', home.top, deg, '') + ex('Days a year with frost', home.frost, days, '') + (one ? '<p class="soft" style="grid-column:1/-1">We don’t have these three figures for single models, so they still use 12 Met Office versions together.</p>' : '');
   const futT = `${A.n}, ${lv}°C world${one ? ', one model' : ''}`, key = (c, t) => `<span><i style="background:var(--${c})"></i>${esc(t)}</span>`;
   $('k1').innerHTML = key('now', 'Today') + key('fut', futT) + (same ? '' : `<span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></i>${esc(m.n)} today</span>`);
   $('k2').innerHTML = key('now', 'Today') + key('fut', futT);

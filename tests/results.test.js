@@ -16,5 +16,5 @@ test('the number of loose matches is unchanged', () => {
   const loose = (app, homes) => [2, 3, 4].map(l => homes.filter(h => match(app, h, l).d > 1).length), ie = h => h.r === 'Ireland', gb = uk.homes.filter(h => !ie(h));
   const n = loose(uk, gb); assert.deepEqual(n, [12, 102, 385]); assert.deepEqual(loose(uk, uk.homes.filter(ie)), [0, 0, 7]);
   const e = loose(europe, europe.homes); assert.deepEqual(e, [4, 9, 21]);
-  assert.ok(text('uk/methodology.html').includes(`At 4°C, ${Math.round(100 * n[2] / gb.length)}% of UK towns and ${e[2]} of the ${europe.homes.length} European cities have only a loose match`));
+  assert.ok(text('uk/methodology.html').includes(`At 4°C, ${Math.round(100 * n[2] / gb.length)}% of UK towns and cities, and ${e[2]} of the ${europe.homes.length} cities in the Europe explorer, have only a loose match`));
 });

@@ -3,7 +3,7 @@ title: "Future climate explorer"
 pagetitle: "Future climate explorer"
 ---
 
-[Which place today has the climate your town could have in the future? Pick a town and a level of global warming to find out.]{.lead}
+[Which place today has the climate your town or city could have in the future? Pick a town or city and a level of global warming to find out.]{.lead}
 
 :::: {.explorers}
 ::: {}
