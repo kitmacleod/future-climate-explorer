@@ -14,7 +14,7 @@ Pick a town, choose a level of global warming, and see which place has that clim
 - `europe/`: 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
 - `pipeline/`: the scripts that make the data files in the other two folders.
 
-Both apps are design prototypes. They are not Met Office or Copernicus products.
+Both apps are design prototypes. 
 
 ## The website
 
