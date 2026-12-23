@@ -1,4 +1,4 @@
-"""Add each pool place's population (GeoNames), used to choose the better-known of two places that are almost level."""
+"""Add each pool place's population (GeoNames), used to mention a better-known place when it is almost as close."""
 import json,subprocess
 c=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require('/home/user/work/node_modules/all-the-cities').filter(x=>x.loc.coordinates[1]>25&&x.loc.coordinates[1]<73&&x.loc.coordinates[0]>-30&&x.loc.coordinates[0]<45).map(x=>[x.loc.coordinates[1],x.loc.coordinates[0],x.population])))"]))
 P={}
