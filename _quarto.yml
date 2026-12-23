@@ -24,7 +24,7 @@ website:
         href: https://github.com/kitmacleod/future-climate-explorer
         aria-label: GitHub repository
   page-footer:
-    left: "Design prototypes, not Met Office or Copernicus products."
+    left: "Design prototypes, not Met Office or Copernicus products. Visits are counted with GoatCounter, without cookies."
 
 format:
   html:

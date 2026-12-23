@@ -52,9 +52,9 @@ Checked on 23 December 2026. Limits and prices can change, so follow the links b
 
 `visits.js` counts visits to the home page and both apps with [GoatCounter](https://www.goatcounter.com). It is free for reasonable public use, uses no cookies, and says it needs no GDPR notice.
 
-Counting is off until `CODE` in `visits.js` is filled in. For `example.goatcounter.com`, the code is `example`. It is not a secret, but never put the account's password in this repository.
+The account's code, `future-climate`, is set in `visits.js`. It is not a secret, but never put the account's password in this repository. To stop counting, empty the code.
 
-- The figures are at the GoatCounter address, after signing in.
+- The figures are at [future-climate.goatcounter.com](https://future-climate.goatcounter.com), after signing in.
 - To leave out your own visits, open the site once in each browser you use with `#toggle-goatcounter` at the end of the address.
 - Some ad blockers stop the counting, so the real number of visits is a little higher.
 - As a guide to the hosting limit, 100,000 visits a month is the point to act on.
