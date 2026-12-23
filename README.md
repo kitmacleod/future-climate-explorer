@@ -41,6 +41,7 @@ Credit for E-OBS_EU: we acknowledge the E-OBS dataset and the data providers in 
 3. Group the middle of the versions into four seasons, giving 12 numbers.
 4. Compare with every other place today. Divide each difference by the town's normal year-to-year variation, and take the root mean square.
 5. The smallest gap wins. Below 0.6 is a close match, up to 1.0 a fair one, and above 1.0 a loose one.
+6. If a better-known place is almost level, the app names that instead and also shows the closest one by the numbers. Almost level means a gap no more than 0.05 larger, in the same band. Better known means at least 200,000 people and at least twice the population of the closest place.
 
 The shared matching code is `core.js` in each app folder.
 
@@ -50,4 +51,4 @@ The scripts expect to live in `/home/user/work/src`, with downloads in `/home/us
 
 CEDA downloads (`ceda.py`, `regional_eur.py`) need a free CEDA account, and `eobs.py` needs a free Climate Data Store account with the E-OBS licence accepted. The scripts expect something else, such as a proxy, to add the login headers. Never commit a key.
 
-Rough order: `ghcn.py`, `cmip.py`, `cities.py`, `cities.py south`, `ceda.py`, `build.py`, `eobs.py`, `eobs_norm.py` (once per variable), `pool_eobs.py`, then for Europe `regional_eur.py`, `cmip_eur.py`, `map_europe.js` and `europe_build.py`. Not included: the lists that `ghcn.py`, `cmip.py` and `build.py` read (NOAA station lists, the CMIP6 catalogue and the Climate Data Portal extract).
+Rough order: `ghcn.py`, `cmip.py`, `cities.py`, `cities.py south`, `ceda.py`, `build.py`, `eobs.py`, `eobs_norm.py` (once per variable), `pool_eobs.py`, then for Europe `regional_eur.py`, `cmip_eur.py`, `map_europe.js` and `europe_build.py`. Run `pops.py` last: it adds the populations used to choose between places that are almost level. Not included: the lists that `ghcn.py`, `cmip.py` and `build.py` read (NOAA station lists, the CMIP6 catalogue and the Climate Data Portal extract).

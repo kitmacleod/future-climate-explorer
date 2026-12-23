@@ -30,6 +30,15 @@ const Climate = (() => {
     for (const s of pool) { const d = gap(f, s.f ??= features(today(s)), sd); if (!best || d < best.d) best = { s, d }; }
     return best;
   };
-  return { NOW, LEVELS, SEASONS, median, today, ukcp, world, middle, features, gap, nearest };
+  // The place to name. If a place of 200,000 people or more, with at least twice the population, is almost level with the closest one
+  // (gap no more than LEVEL larger, and the same quality of match), name that instead. first = closest by the numbers.
+  const LEVEL = 0.05, KNOWN = 200000, quality = d => d < 0.6 ? 0 : d <= 1 ? 1 : 2;
+  const named = (climate, sd, pool, isHome) => {
+    const first = nearest(climate, sd, pool); if (isHome(first.s)) return { ...first, first };
+    const f = features(climate); let pick = first;
+    for (const s of pool) { if (s.pop < KNOWN || s.pop < 2 * first.s.pop || s.pop <= pick.s.pop || isHome(s)) continue; const d = gap(f, s.f, sd); if (d <= first.d + LEVEL && quality(d) === quality(first.d)) pick = { s, d }; }
+    return { ...pick, first };
+  };
+  return { NOW, LEVELS, SEASONS, median, today, ukcp, world, middle, features, gap, nearest, named };
 })();
 if (typeof module !== 'undefined') module.exports = Climate;

@@ -121,13 +121,13 @@ function off(mid, m, sd) {
 function render() {
   const A = find(state.a, state.ar), home = A, lv = state.lv;
   const uk = Climate.ukcp(home, lv), runs = [...uk, ...home.w.map(p => { const k = lv - Climate.NOW, now = Climate.today(home); return now.map((v, i) => i < 24 ? v + p[i] / 1000 * k : v * Math.max(1 + p[i] / 1000 * k, .1)); })], mid = Climate.middle(uk), now = Climate.today(home);
-  const best = Climate.nearest(mid, home.sd, S), m = best.s, same = km(m, A) < 12, L = LEVELS.find(l => l[0] === lv);
+  const best = Climate.named(mid, home.sd, S, s => km(s, A) < 12), first = best.first.s, swapped = first !== best.s, m = best.s, same = km(m, A) < 12, L = LEVELS.find(l => l[0] === lv);
   $('q1').value = A.n;
   const when = lv > 2 ? `By 2100 in a ${lv}°C world` : L[1], loose = best.d > 1, n = esc(A.n);
-  $('head').textContent = same ? `${when}, ${A.n} would still be closest to its own climate of today` : loose ? `${when}, ${poss(A.n)} closest match is ${full(m)}, but only loosely` : `${when}, ${A.n} could feel most like ${full(m)} does today`;
+  $('head').textContent = same ? `${when}, ${A.n} would still be closest to its own climate of today` : loose ? `${when}, ${swapped ? `one of ${poss(A.n)} closest matches` : `${poss(A.n)} closest match`} is ${full(m)}, but only loosely` : `${when}, ${A.n} could feel most like ${full(m)} does today`;
   const w = runs.map(r => mean(r, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7])), up = mean(mid, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7]);
   $('sub').innerHTML = `Summer days in ${n} would average <span class="strong">${mean(mid, 0, [5, 6, 7]).toFixed(1)}°C</span> at their warmest, up from ${mean(now, 0, [5, 6, 7]).toFixed(1)}°C in 1991–2020.`;
-  $('fit').textContent = (best.d < .6 ? 'This is a close match on temperature and rainfall.' : !loose ? 'This is a fair match on temperature and rainfall, not a twin.' : `This is not a good match: ${A.n} would be unlike anywhere we compared. ${off(mid, m, home.sd)}`);
+  $('fit').textContent = (best.d < .6 ? 'This is a close match on temperature and rainfall.' : !loose ? 'This is a fair match on temperature and rainfall, not a twin.' : `This is not a good match: ${A.n} would be unlike anywhere we compared. ${off(mid, m, home.sd)}`) + (swapped ? ` By the numbers, ${full(first)} is very slightly closer. The two are almost level, so we name the better-known place.` : '');
 
   // votes, grouped by place
   const g = new Map(); runs.forEach((r, i) => { const s = Climate.nearest(r, home.sd, S).s, v = g.get(s) || [0, 0]; v[i < uk.length ? 0 : 1]++; g.set(s, v); });
@@ -141,7 +141,7 @@ function render() {
 
   // map: frame every marker, then draw markers at a constant size on screen
   view = { A, m, same, votes, total: runs.length }; drawMap();
-  $('mapt').textContent = same ? `${A.n} on a map` : `${A.n} and its closest match, ${full(m)}, on a map of Europe`;
+  $('mapt').textContent = same ? `${A.n} on a map` : `${A.n} and its match, ${full(m)}, on a map of Europe`;
 
   // figures
   $('ch').textContent = `What would change in ${A.n}`;
