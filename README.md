@@ -8,15 +8,17 @@ Pick a town, choose a level of global warming, and see which place has that clim
 
 Both apps are design prototypes. They are not Met Office or Copernicus products.
 
-## Run it
+## The website
 
-The apps are static files with no build step. Serve the repository root and open `/uk/` or `/europe/`:
+The repository is a [Quarto](https://quarto.org) site. `index.qmd` is the home page, `_quarto.yml` the menu and settings, and `styles.scss` the look. The apps in `uk/` and `europe/` are plain web files that Quarto copies across unchanged.
+
+After every change to `main`, `.github/workflows/publish.yml` builds the site. It publishes it once GitHub Pages is turned on, with "GitHub Actions" as the source.
+
+To see it on your own computer, install Quarto and run:
 
 ```
-python3 -m http.server 8000
+quarto preview
 ```
-
-They also work as static files on GitHub Pages or inside a Quarto site.
 
 ## Data
 

@@ -17,7 +17,7 @@ section{padding-block:clamp(36px,5vw,68px)}section+section .wrap::before{content
 header{background:var(--band);color:#fff}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0 40px;align-items:stretch}
 .say{padding-block:32px 40px;display:flex;flex-direction:column;gap:20px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.name{font-weight:600;font-size:17px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.name{font-weight:600;font-size:17px}.links{display:flex;gap:18px}
 label{font-weight:600;display:block;margin-bottom:6px}
 input{width:100%;min-height:48px;font:500 18px Figtree,sans-serif;padding:8px 14px;border-radius:6px;border:1px solid transparent;background:#fff;color:#0c2b31}
 .pick{position:relative;max-width:440px}
@@ -55,7 +55,7 @@ footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{m
 @media(max-width:620px){#ext{grid-template-columns:minmax(0,1fr);gap:18px}.two{grid-template-columns:minmax(0,1fr)}.votes div{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="wrap"><div class="say">
-<div class="top"><span class="name">Europe future climate explorer</span><a href="#methodology">Methodology</a></div>
+<div class="top"><span class="name">Europe future climate explorer</span><span class="links"><a href="../index.html" id="up" hidden>Home</a> <a href="#methodology">Methodology</a></span></div>
 <div class="pick"><label for="q1">Your city</label><input id="q1" role="combobox" aria-expanded="false" aria-controls="o1" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul class="opts" id="o1" role="listbox"></ul></div>
 <fieldset><legend>When, and how much the world has warmed</legend><div class="when" id="when"></div></fieldset>
 <div aria-live="polite" style="display:grid;gap:14px"><h1 id="head">Loading climate records…</h1><p id="sub"></p><p id="fit"></p></div>
@@ -78,6 +78,7 @@ footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{m
 <script src="core.js"></script>
 <script>{
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+if (/\/(uk|europe)\/(index\.html)?$/.test(location.pathname)) $('up').hidden = false;   // part of the website, so link to its home page
 const LEVELS = [[2, 'Around 2050', '2°C warmer world'], [3, 'By 2100', '3°C, about today’s path'], [4, 'By 2100', '4°C, can’t be ruled out']];
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const state = Object.assign({ a: 'Paris', ar: 'France', lv: 2 }, window.claude?.hot?.data || {});

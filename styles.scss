@@ -1,0 +1,17 @@
+/*-- scss:defaults --*/
+$primary: #0d5a66;
+$navbar-bg: #0d4a54;
+$navbar-fg: #ffffff;
+$link-color: #0d5a66;
+$body-color: #0c2b31;
+$font-family-sans-serif: "Figtree", system-ui, sans-serif;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Figtree:wght@400;600&display=swap");
+
+h1, h2, h3, .navbar-title { font-family: "Familjen Grotesk", "Figtree", sans-serif; font-weight: 600; }
+.lead { max-width: 62ch; }
+.explorers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; margin-block: 32px; }
+.explorers p { margin-bottom: 8px; }
+.explorers img { width: 100%; aspect-ratio: 15 / 16; object-fit: cover; border-radius: 6px; }
+.explorers h2 { border: 0; margin-top: 12px; font-size: 1.5rem; }

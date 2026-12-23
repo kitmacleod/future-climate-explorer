@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+  resources:
+    - uk
+    - europe
+
+website:
+  title: "Future climate explorer"
+  navbar:
+    search: false
+    left:
+      - text: "UK and Ireland"
+        href: uk/index.html
+      - text: "Europe trial"
+        href: europe/index.html
+      - text: "Methodology"
+        href: uk/methodology.html
+    right:
+      - icon: github
+        href: https://github.com/kitmacleod/future-climate-explorer
+        aria-label: GitHub repository
+  page-footer:
+    left: "Design prototypes, not Met Office or Copernicus products."
+
+format:
+  html:
+    theme: [cosmo, styles.scss]
+    toc: false
+    lang: en-GB

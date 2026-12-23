@@ -2,3 +2,8 @@ __pycache__/
 node_modules/
 dl/
 data/
+_site/
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb

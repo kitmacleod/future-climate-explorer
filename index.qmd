@@ -1,0 +1,32 @@
+---
+title: "Future climate explorer"
+pagetitle: "Future climate explorer"
+---
+
+[Which place today has the climate your town could have in the future? Pick a town and a level of global warming to find out.]{.lead}
+
+:::: {.explorers}
+::: {}
+[![](images/uk.png){fig-alt="Map of the UK and Ireland. A dotted line links London to La Rochelle in France."}](uk/index.html)
+
+## [UK and Ireland](uk/index.html)
+
+2,729 towns and cities, from Shetland to Cornwall and across Ireland. Around 2050, London could feel most like La Rochelle, France does today.
+:::
+
+::: {}
+[![](images/europe.png){fig-alt="Map of western Europe. A dotted line links Paris to Toulouse."}](europe/index.html)
+
+## [Europe trial](europe/index.html)
+
+58 large cities, matched to places in Europe, North Africa, Turkey and the Near East. Around 2050, Paris could feel most like Toulouse, France does today.
+:::
+::::
+
+## How it works
+
+The explorers add the change in the Met Office's UK climate projections (UKCP18) to today's climate, then search for the place that already has a climate like that. They also show how far 36 climate models agree. The [methodology](uk/methodology.html) has the data, the calculations and their limits.
+
+These are averages over many years, not a forecast for any single year.
+
+Contains Met Office data licensed under the Open Government Licence v3.0. We acknowledge the [E-OBS_EU dataset](https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-europe) and the data providers in the ECA&D project.
