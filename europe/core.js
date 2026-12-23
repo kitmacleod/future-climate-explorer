@@ -1,12 +1,12 @@
 // Climate matching. Works in the browser and in Node (used by the checks).
 // A climate is 36 numbers: monthly mean daily high (degC), mean daily low (degC), rainfall (mm).
-// pool record: clim = climate x100. cell record (12 km square): towns[index] = climate x100 at the town,
+// pool record: clim = climate x100. cell record (12 km square): towns[index] = climate x100 at the town, old[index] = the same for 1961-1990,
 //   sd (year-to-year spread of the 12 features),
 //   d[level][version] = UKCP18 change from 1991-2020 (temperature x10, rainfall fraction x100).
 // world record: p[model] = CMIP6 change per 1 degC of global warming (x1000) at a grid point.
 const Climate = (() => {
   const NOW = 0.9;                       // global warming in 1991-2020 above 1850-1900, degC
-  const LEVELS = [1.5, 2, 3, 4];
+  const LEVELS = [2, 3, 4];
   const SEASONS = [[11, 0, 1], [2, 3, 4], [5, 6, 7], [8, 9, 10]];
   const median = a => { const s = [...a].sort((x, y) => x - y), h = s.length / 2; return s.length % 2 ? s[h | 0] : (s[h - 1] + s[h]) / 2; };
   const today = r => r.clim.map(v => v / 100);

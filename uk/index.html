@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>UK future climate explorer</title>
-<meta name="claude:search" content="An interactive explorer of future climate for UK towns. Pick a town and a level of global warming, and a map shows which place in Britain or Europe has a similar climate today, with charts of monthly temperature and rainfall. Also known as a climate analogue or climate twin tool. Deep teal map with coral markers.">
+<html lang="en"><head><meta charset="utf-8"><title>UK and Ireland future climate explorer</title>
+<meta name="claude:search" content="An interactive explorer of future climate for towns in the UK and Ireland. Pick a town and a level of global warming, and a map shows which place in Britain or Europe has a similar climate today, with charts of monthly temperature and rainfall. Also known as a climate analogue or climate twin tool. Deep teal map with coral markers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
 <style>
@@ -17,23 +17,25 @@ section{padding-block:clamp(36px,5vw,68px)}section+section .wrap::before{content
 header{background:var(--band);color:#fff}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0 40px;align-items:stretch}
 .say{padding-block:32px 40px;display:flex;flex-direction:column;gap:20px}
-.name{font-weight:600;font-size:17px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.name{font-weight:600;font-size:17px}
 label{font-weight:600;display:block;margin-bottom:6px}
 input{width:100%;min-height:48px;font:500 18px Figtree,sans-serif;padding:8px 14px;border-radius:6px;border:1px solid transparent;background:#fff;color:#0c2b31}
 .pick{position:relative;max-width:440px}
 .opts{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);color:var(--ink);border-radius:6px;box-shadow:0 8px 28px #0006;max-height:300px;overflow:auto}
 .opts li{padding:10px 12px;border-radius:4px;cursor:pointer}.opts li[aria-selected=true],.opts li:hover{background:var(--panel)}.opts:empty{display:none}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:6px}
-.when{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .when label{margin:0;font-weight:400;cursor:pointer}.when input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
 .when span{display:block;height:100%;padding:9px 10px;border-radius:6px;background:#ffffff1c;font-size:14px;line-height:1.3}.when b{display:block;font-weight:600;font-size:16px}
 .when input:checked+span{background:#fff;color:#0c2b31}
 :focus-visible,.when input:focus-visible+span{outline:3px solid #ffb3a3;outline-offset:2px}
 h1{font-size:clamp(32px,4.1vw,50px);line-height:1.05}
 .say p{color:#dcebec}.say .strong{color:#fff;font-weight:600}
-#map{--g:calc(max(0px,(100vw - 1240px)/2) + max(16px,4vw));display:block;width:calc(100% + var(--g));margin-right:calc(-1*var(--g));height:100%;min-height:600px;overflow:hidden}
+#map{--g:calc(max(0px,(100vw - 1240px)/2) + max(16px,4vw));display:block;width:calc(100% + var(--g));margin-right:calc(-1*var(--g));height:100%;min-height:780px;overflow:hidden}
 #map text{font-weight:600;font-family:Figtree,sans-serif;fill:#fff;paint-order:stroke;stroke:#0d4a54;stroke-linejoin:round}
 .home text{fill:#fff}
+.past{border-collapse:collapse;min-width:0;font-size:16px;color:#fff}.past th,.past td{border-color:#ffffff30;padding:8px 6px;font-weight:400;color:#dcebec}.past th:first-child{padding-left:0}.past thead th{font-size:14px;line-height:1.3;vertical-align:bottom}.past td{font-size:18px;color:#fff}.past td:last-child{font-weight:600}.past caption{text-align:left;font-weight:600;padding-bottom:2px}
+.doc{padding-block:28px 64px}.doc h1{margin-block:20px 16px}.doc h2{font-size:26px;margin-block:40px 12px}.doc h3{margin-block:24px 8px}.doc p,.doc ul,.doc ol{max-width:72ch;margin-block:10px}.doc li{margin-block:6px}.doc table{max-width:860px;margin-block:14px}.doc td,.doc th{text-align:left}.doc code{overflow-wrap:anywhere}[hidden]{display:none!important}
 /* sections */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:28px}
 .votes{display:grid;gap:14px;margin-top:24px}.votes div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 20px;align-items:center}
@@ -48,18 +50,19 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%;min-width:560px}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child{text-align:left}
 .limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:28px}.limits p{margin-top:6px}
 footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{margin-block:6px}
-@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:12px}#map{min-height:0;height:470px;width:calc(100% + 2*var(--g));margin-inline:calc(-1*var(--g))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.limits{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){#ext{grid-template-columns:minmax(0,1fr);gap:18px}.two{grid-template-columns:minmax(0,1fr)}.when{grid-template-columns:repeat(2,minmax(0,1fr))}.votes div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:12px}#map{min-height:0;height:640px;width:calc(100% + 2*var(--g));margin-inline:calc(-1*var(--g))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.limits{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#ext{grid-template-columns:minmax(0,1fr);gap:18px}.two{grid-template-columns:minmax(0,1fr)}.votes div{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="wrap"><div class="say">
-<div class="name">UK future climate explorer</div>
+<div class="top"><span class="name">UK and Ireland future climate explorer</span><a href="#methodology">Methodology</a></div>
 <div class="pick"><label for="q1">Your town or city</label><input id="q1" role="combobox" aria-expanded="false" aria-controls="o1" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul class="opts" id="o1" role="listbox"></ul></div>
 <fieldset><legend>When, and how much the world has warmed</legend><div class="when" id="when"></div></fieldset>
 <div aria-live="polite" style="display:grid;gap:14px"><h1 id="head">Loading climate records…</h1><p id="sub"></p><p id="fit"></p></div>
+<table class="past" id="past"></table>
 </div><svg id="map" role="img" aria-labelledby="mapt" preserveAspectRatio="xMidYMid meet"><title id="mapt">Map of the closest climate matches</title><g id="base"></g><g id="marks"></g></svg></div></header>
 <main>
 <section><div class="wrap"><h2 id="vh"></h2><p id="vp" class="soft" style="margin-top:12px"></p><div class="key" style="margin-top:18px"><span><i style="background:var(--fut)"></i><span id="kn"></span></span><span><i style="background:var(--now)"></i>Climate models from around the world, 20</span></div><div class="votes" id="votes"></div></div></section>
-<section><div class="wrap"><h2 id="ch"></h2><div class="figs" id="figs"></div><h3 style="margin-top:36px">Hot days and frost</h3><div class="figs" id="ext" style="margin-top:14px"></div>
+<section><div class="wrap"><h2 id="ch"></h2><div class="figs" id="figs"></div><h3 style="margin-top:36px" id="exh">Hot days and frost</h3><div class="figs" id="ext" style="margin-top:14px"></div>
 <div class="two"><figure><figcaption>Average daytime high, °C</figcaption><div class="key" id="k1"></div><div class="plot"><svg id="tp" role="img" aria-label="Monthly average daytime high, today and in future"></svg><div class="tip" hidden></div></div></figure>
 <figure><figcaption>Average monthly rainfall, mm</figcaption><div class="key" id="k2"></div><div class="plot"><svg id="rp" role="img" aria-label="Monthly rainfall, today and in future"></svg><div class="tip" hidden></div></div></figure></div>
 <details><summary>See the numbers</summary><div class="scroll" id="tab"></div></details></div></section>
@@ -68,27 +71,20 @@ footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{m
 <div><h3>The rest of the place stays put</h3><p>Day length, soils, hills, buildings and flood defences don’t move. A town with London’s temperatures won’t have homes or services built for them.</p></div>
 <div><h3>It isn’t a forecast for a year</h3><p>These are long-term averages. Any single year can still be cold or wet. Later dates depend most on how much more greenhouse gas the world emits.</p></div></div></div></section>
 </main>
-<footer><div class="wrap"><details><summary>Where the numbers come from</summary>
-<p>This is a design prototype built on the Met Office’s UK Climate Projections (UKCP18) and observations. It is not a Met Office product.</p>
-<ul><li>Today’s UK climate: Met Office HadUK-Grid averages for 1991–2020, for the 1 km square at each town’s centre. Places elsewhere in Europe use E-OBS_EU version 34.0e, on a grid of about 10 km. That grid smooths out some of the warmth of city nights: at London’s centre it is about 1°C cooler at night than the 1 km records.</li>
-<li>Future change: UKCP18 regional projections at 12 km, in 16 versions. Twelve are variants of the Met Office’s own global model, and four take their large-scale weather from other centres’ models. Each version’s change is added to today’s climate, and the headline uses the middle of them. Only 13 versions can be used at 4°C, because the others don’t reach it within the data.</li>
-<li>Second opinion: 20 global models from the international CMIP6 set. Some share code, so they are not 20 independent opinions.</li>
-<li>Hot days, hottest summer day and frost days: 12 versions of UKCP18 at 12 km, from the Met Office Climate Data Portal, compared with 2001–2020.</li>
-<li>Matching: average daily high, average daily low and rainfall for four seasons, compared with 973 places in the UK and Europe. Each difference is divided by the normal year-to-year variation around the town.</li>
-<li>Warming levels: measured from 1850–1900. The Climate Change Committee advises the UK to <a href="https://www.theccc.org.uk/wp-content/uploads/2025/10/CCC-letter-to-Minister-Hardy-15-October-2025.pdf">prepare for 2°C by 2050</a>, puts the current path at about 2.5–3°C by 2100, and says 4°C by 2100 can’t be ruled out. The dates here follow that advice.</li>
-<li>Contains Met Office data licensed under the Open Government Licence v3.0. Met Office Hadley Centre (2018): <a href="https://catalogue.ceda.ac.uk/uuid/589211abeb844070a95d061c8cc7f604">UKCP18 Regional Projections on a 12km grid over the UK for 1980–2080</a>, Centre for Environmental Data Analysis.</li>
-<li>We acknowledge the <a href="https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-europe">E-OBS_EU dataset</a> (CC BY 4.0) and the data providers in the ECA&amp;D project: Cornes et al. (2018), Journal of Geophysical Research: Atmospheres, 123. Averages were calculated from the original data.</li>
-<li>Place names: GeoNames. Coastlines: Natural Earth.</li></ul></details></div></footer>
+<footer><div class="wrap"><h2>Methodology and data</h2>
+<p style="margin-top:14px"><a href="#methodology">Read the full methodology</a> for the datasets, the exact calculations and their limits.</p>
+<p class="soft" style="margin-top:14px">This is a design prototype. It is not a Met Office or Copernicus product. Contains Met Office data licensed under the Open Government Licence v3.0 (HadUK-Grid and UKCP18). We acknowledge the <a href="https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-europe">E-OBS_EU dataset</a> (CC BY 4.0) and the data providers in the ECA&amp;D project: Cornes et al. (2018), Journal of Geophysical Research: Atmospheres, 123. Averages were calculated from the original data. Place names: GeoNames. Coastlines: Natural Earth.</p></div></footer>
+<article id="method" class="wrap doc" hidden></article>
 <script src="core.js"></script>
 <script>{
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
-const LEVELS = [[1.5, 'Around 2030', '1.5°C warmer world'], [2, 'Around 2050', '2°C, the level to prepare for'], [3, 'By 2100', '3°C, about today’s path'], [4, 'By 2100', '4°C, can’t be ruled out']];
+const LEVELS = [[2, 'Around 2050', '2°C, the level to prepare for'], [3, 'By 2100', '3°C, about today’s path'], [4, 'By 2100', '4°C, can’t be ruled out']];
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const state = Object.assign({ a: 'Edinburgh', ar: 'Scotland', lv: 2 }, window.claude?.hot?.data || {});
 window.claude?.hot?.snapshot?.(() => state);
 $('when').innerHTML = LEVELS.map(([v, t, s]) => `<label><input type="radio" name="lv" id="lv${v * 10}" value="${v}" ${v === state.lv ? 'checked' : ''}><span><b>${t}</b>${s}</span></label>`).join('');
 let S, P, W, map, view, turn = 0; const shards = {};
-const cellOf = async p => { if (p.clim) return p; const k = p.cell % 48, c = (await (shards[k] ??= get(`cells/${k}.json`).catch(e => { delete shards[k]; throw e; }))).find(c => c.i === p.cell); return { ...c, clim: c.towns[p.k] }; };
+const cellOf = async p => { if (p.clim) return p; const k = p.cell % 48, c = (await (shards[k] ??= get(`cells/${k}.json`).catch(e => { delete shards[k]; throw e; }))).find(c => c.i === p.cell); return { ...c, clim: c.towns[p.k], old: c.old[p.k] }; };
 const xy = (lon, lat) => [map.tr[0] + map.k * lon * Math.PI / 180, map.tr[1] - map.k * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
 const get = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); });
 const find = (n, r) => P.find(p => p.n === n && p.r === r) || P[0];
@@ -130,6 +126,8 @@ async function render() {
   $('head').textContent = same ? `${when}, ${A.n} would still be closest to its own climate of today` : loose ? `${when}, ${poss(A.n)} closest match is ${full(m)}, but only loosely` : `${when}, ${A.n} could feel most like ${full(m)} does today`;
   const w = runs.map(r => mean(r, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7])), up = mean(mid, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7]);
   $('sub').innerHTML = `Summer days in ${n} would average <span class="strong">${mean(mid, 0, [5, 6, 7]).toFixed(1)}°C</span> at their warmest, up from ${mean(now, 0, [5, 6, 7]).toFixed(1)}°C in 1991–2020.`;
+  const old = home.old.map(v => v / 100), pr = (t, v, ms) => `<tr><th scope="row">${t}</th>${[old, now, mid].map(c => `<td>${mean(c, v, ms).toFixed(1).replace('-', '−')}°C</td>`).join('')}</tr>`;
+  $('past').innerHTML = `<caption>${n} has already warmed</caption><thead><tr><th></th>${['1961–1990', '1991–2020', `${lv}°C world`].map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${pr('Summer days', 0, [5, 6, 7])}${pr('Winter nights', 1, [11, 0, 1])}</tbody>`;
   $('fit').textContent = (best.d < .6 ? 'This is a close match on temperature and rainfall.' : !loose ? 'This is a fair match on temperature and rainfall, not a twin.' : `This is not a good match: ${A.n} would be unlike anywhere we compared. ${off(mid, m, home.sd)}`) + (best.known ? ` ${full(best.known)} is almost as close.` : '');
 
   // votes, grouped by place
@@ -152,20 +150,20 @@ async function render() {
   $('figs').innerHTML = fig('Summer days', 0, S4[2]) + fig('Winter nights', 1, S4[0]) + fig('Summer rain', 2, S4[2], 1) + fig('Winter rain', 2, S4[0], 1);
   const li = Climate.LEVELS.indexOf(lv) * 3 + 3, days = x => x < 1 ? 'Under 1' : String(Math.round(x)), deg = x => x.toFixed(0) + '°C';
   const ex = (t, a, f, u) => { const lo = f(a[li]), hi = f(a[li + 2]), z = f(a[1]), v = f(a[li + 1]); return `<div>${t}<strong>${z === v ? v : `${z} → ${v}`}</strong><small>${lo === hi ? `All Met Office versions agree.` : `Met Office range: ${lo.toLowerCase().replace('c', 'C')} to ${hi.toLowerCase().replace('c', 'C')}.`}${u}</small></div>`; };
-  $('ext').innerHTML = ex('Days a year above 30°C', home.hot, days, '') + ex('Hottest day of a typical summer', home.top, deg, '') + ex('Days a year with frost', home.frost, days, '');
+  $('ext').innerHTML = !home.hot ? '<p class="soft" style="grid-column:1/-1">These figures come from a UK dataset, so they aren’t available for towns in Ireland.</p>' : ex('Days a year above 30°C', home.hot, days, '') + ex('Hottest day of a typical summer', home.top, deg, '') + ex('Days a year with frost', home.frost, days, '');
   const futT = `${A.n}, ${lv}°C world`, key = (c, t) => `<span><i style="background:var(--${c})"></i>${esc(t)}</span>`;
   $('k1').innerHTML = key('now', 'Today') + key('fut', futT) + (same ? '' : `<span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></i>${esc(m.n)} today</span>`);
   $('k2').innerHTML = key('now', 'Today') + key('fut', futT);
   const row = (t, c, v, d) => `<tr><th scope="row">${esc(t)}</th>${MON.map((_, i) => `<td>${c[v * 12 + i].toFixed(d)}</td>`).join('')}</tr>`;
-  $('tab').innerHTML = `<table><thead><tr><th></th>${MON.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['High °C', 0, 1], ['Low °C', 1, 1], ['Rain mm', 2, 0]].map(([t, v, d]) => row(t + ', today', now, v, d) + row(`${t}, ${lv}°C world`, mid, v, d)).join('')}</tbody></table>`;
+  $('tab').innerHTML = `<table><thead><tr><th></th>${MON.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['High °C', 0, 1], ['Low °C', 1, 1], ['Rain mm', 2, 0]].map(([t, v, d]) => row(t + ', 1961–1990', old, v, d) + row(t + ', 1991–2020', now, v, d) + row(`${t}, ${lv}°C world`, mid, v, d)).join('')}</tbody></table>`;
   Object.assign(view, { now, mid, runs, match: same ? null : Climate.today(m), mName: m.n }); draw();
 }
 
 function drawMap() {
   const el = $('map'), cw = el.clientWidth, ch = el.clientHeight; if (!view || !cw) return;
-  const { A, m, same, votes, total } = view, a = xy(A.lon, A.lat), b = xy(m.lon, m.lat), pts = [a, b, ...votes.map(([s]) => xy(s.lon, s.lat))];
+  const { A, m, same, votes, total } = view, a = xy(A.lon, A.lat), b = xy(m.lon, m.lat), pts = [a, b, ...map.box, ...votes.map(([s]) => xy(s.lon, s.lat))];
   const X = pts.map(p => p[0]), Y = pts.map(p => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
-  const u = Math.max((y1 - y0) / (ch - 150), (x1 - x0) / Math.max(cw - 260, 90), 420 / ch), w = cw * u, h = ch * u;   // u: map units per screen pixel
+  const u = Math.max((y1 - y0) / (ch - 64), (x1 - x0) / Math.max(cw - 120, 90), 420 / ch), w = cw * u, h = ch * u;   // u: map units per screen pixel
   el.setAttribute('viewBox', `${(x0 + x1 - w) / 2} ${(y0 + y1 - h) / 2} ${w} ${h}`);
   const dot = (p, r, f, st, sw, t) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r * u}" fill="${f}" stroke="${st}" stroke-width="${sw * u}">${t ? `<title>${esc(t)}</title>` : ''}</circle>`;
   const lab = (p, t, dy) => { const end = (p[0] - (x0 + x1 - w) / 2) / u > cw - 190; return `<text x="${p[0] + (end ? -17 : 17) * u}" y="${p[1] + dy * u}" text-anchor="${end ? 'end' : 'start'}" style="font-size:${16 * u}px;stroke-width:${4 * u}px">${esc(t)}</text>`; };
@@ -195,9 +193,15 @@ function draw() {
 }
 Promise.all([get('pool.json'), get('places.json'), get('map.json'), get('world.json')]).then(([s, p, m, w]) => {
   S = s; map = m; W = w; P = p.map(([n, r, lat, lon, cell], k) => ({ n, r, lat, lon, cell, k }));
-  $('base').innerHTML = `<g fill="#256b74">${m.land.map(d => `<path d="${esc(d)}"/>`).join('')}</g><path d="${esc(m.uk)}" fill="#86b3b0"/>`;
+  $('base').innerHTML = `<g fill="#256b74">${m.land.map(d => `<path d="${esc(d)}"/>`).join('')}</g><path d="${esc(m.uk)}" fill="#86b3b0"/><path d="${esc(m.border)}" fill="none" stroke="#0d4a54" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
   combo($('q1'), $('o1'), () => P, p => { state.a = p.n; state.ar = p.r; render(); });
   $('when').addEventListener('change', e => { state.lv = +e.target.value; render(); });
   const ro = new ResizeObserver(draw); ro.observe($('tp')); ro.observe($('rp')); const rm = new ResizeObserver(drawMap); rm.observe($('map')); render();
+  const page = async () => {              // #methodology shows the methodology in place of the explorer
+    const on = location.hash === '#methodology', el = $('method');
+    if (on && !el.firstChild) try { el.append(...new DOMParser().parseFromString(await fetch('methodology.html').then(r => r.text()), 'text/html').querySelector('article').childNodes); } catch (e) { el.textContent = 'The methodology didn’t load. Reload the page to try again.'; }
+    for (const q of document.querySelectorAll('body>header,body>main,body>footer')) q.hidden = on; el.hidden = !on; scrollTo(0, 0);
+  };
+  addEventListener('hashchange', page); page();
 }).catch(e => { $('head').textContent = 'The climate records didn’t load. Reload the page to try again.'; console.error(e); });
 }</script></body></html>
