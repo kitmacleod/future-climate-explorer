@@ -1,0 +1,11 @@
+{
+  "name": "future-climate-explorer",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/core.test.js tests/data.test.js tests/results.test.js",
+    "test:site": "node --test tests/site.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

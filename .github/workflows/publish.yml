@@ -1,17 +1,19 @@
-# Builds the Quarto site and publishes it to GitHub Pages after every change to main.
+# Tests the apps, builds the Quarto site, tests the built pages in Chrome, and publishes to GitHub Pages after every change to main.
+# If any test fails, nothing is published and the live site stays as it was. Pull requests are tested but not published.
 # Publishing is skipped until GitHub Pages is turned on for the repository.
 name: Publish site
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -19,17 +21,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: 1.11.10
       - run: quarto render
+      - run: npm run test:site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
   publish:
     needs: build
-    if: github.event.repository.has_pages
+    if: github.event.repository.has_pages && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write
