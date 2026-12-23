@@ -8,6 +8,13 @@ const Climate = (() => {
   const NOW = 0.9;                       // global warming in 1991-2020 above 1850-1900, degC
   const LEVELS = [2, 3, 4];
   const SEASONS = [[11, 0, 1], [2, 3, 4], [5, 6, 7], [8, 9, 10]];
+  // Every model, in the order of the runs: 16 UKCP18 versions (their numbers), then 20 CMIP6 models with the country of the main centre.
+  // Three versions have no 4 degC data: 27 never gets that warm, 23 and 29 too late for the data to cover 20 years.
+  const UKCP = ['01', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '15', '23', '25', '27', '29'], LATE = ['23', '27', '29'];
+  const CMIP = [['ACCESS-CM2', 'Australia'], ['AWI-CM-1-1-MR', 'Germany'], ['BCC-CSM2-MR', 'China'], ['CNRM-CM6-1', 'France'], ['CNRM-ESM2-1', 'France'], ['CanESM5', 'Canada'], ['EC-Earth3', 'Europe'], ['FGOALS-g3', 'China'], ['FIO-ESM-2-0', 'China'], ['GFDL-ESM4', 'US'],
+    ['GISS-E2-1-G', 'US'], ['HadGEM3-GC31-LL', 'UK'], ['HadGEM3-GC31-MM', 'UK'], ['INM-CM5-0', 'Russia'], ['IPSL-CM6A-LR', 'France'], ['MIROC-ES2L', 'Japan'], ['MIROC6', 'Japan'], ['MRI-ESM2-0', 'Japan'], ['NESM3', 'China'], ['UKESM1-0-LL', 'UK']];
+  const MODELS = [...UKCP.map(v => ({ id: v, name: `Met Office version ${v}`, uk: true, levels: LATE.includes(v) ? [2, 3] : LEVELS })), ...CMIP.map(([id, from]) => ({ id, name: `${id} (${from})`, uk: false, levels: LEVELS }))];
+  const models = level => MODELS.filter(m => m.levels.includes(level));   // same order as [...ukcp(level), ...world(level)]
   const median = a => { const s = [...a].sort((x, y) => x - y), h = s.length / 2; return s.length % 2 ? s[h | 0] : (s[h - 1] + s[h]) / 2; };
   const today = r => r.clim.map(v => v / 100);
   const change = (base, t, p) => base.map((v, i) => i < 24 ? v + t[i] : v * Math.max(1 + p[i], 0.1));
@@ -41,6 +48,6 @@ const Climate = (() => {
     }
     return { ...best, known };
   };
-  return { NOW, LEVELS, SEASONS, median, today, ukcp, world, middle, features, gap, nearest, closest };
+  return { NOW, LEVELS, SEASONS, MODELS, models, median, today, ukcp, world, middle, features, gap, nearest, closest };
 })();
 if (typeof module !== 'undefined') module.exports = Climate;

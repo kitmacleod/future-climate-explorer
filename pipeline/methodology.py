@@ -41,6 +41,8 @@ body=f'''<p><a href="#explorer" data-home>Back to the explorer</a></p>
 <li>If the smallest gap is with a place less than 12 km away, the page says the town is still closest to its own climate of today.</li></ul>
 <h3>6. How far the models agree</h3>
 <p>Steps 2 to 5 are repeated for each UKCP18 version and each of the 20 CMIP6 models, which gives one dot per model. For CMIP6, the change per degree of global warming is worked out by regression over 1985–2099, then scaled to the warming level from 0.9°C, the warming already reached in 1991–2020. No model is treated as more likely than another. Some models share code, so they are not fully independent.</p>
+<h3>Choosing one model</h3>
+<p>The answer uses all the UKCP18 versions together unless you choose one model. The headline, the map and the charts then use that model’s change in place of the median. The ranges and the count of models still use every model. Hot days and frost are not available for single models. One model is one possible future, and no more likely than the others. Choosing the model that gives the answer you expected, or the most dramatic one, would mislead.</p>
 <p>Ranges described as “most models” leave out the single lowest and single highest result.</p>
 
 <h2>How much it has already warmed</h2>

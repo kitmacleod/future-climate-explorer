@@ -43,6 +43,9 @@ h1{font-size:clamp(32px,4.1vw,50px);line-height:1.05}
 .dots{display:flex;flex-wrap:wrap;gap:5px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--now)}.dots .uk{background:var(--fut)}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
 .figs strong{display:block;font:600 clamp(28px,3.4vw,42px)/1.1 "Familjen Grotesk",sans-serif;margin:2px 0 6px}#ext{grid-template-columns:repeat(3,minmax(0,1fr))}#ext strong{font-size:clamp(22px,2.6vw,32px)}.figs small{font-size:14px;color:var(--soft);display:block;line-height:1.45}
+.dots .on{outline:3px solid var(--ink);outline-offset:2px}.dots:has(.on){padding-block:5px}
+.one{margin-top:32px;max-width:560px}.one select{width:100%;min-height:48px;font:500 16px Figtree,sans-serif;padding:8px 12px;border-radius:6px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}.one p{margin-top:10px}
+.link{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:8px 0;margin:-8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 figure{margin:0}figcaption{font-weight:600;margin-bottom:4px}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin-bottom:6px}.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .plot{position:relative}.plot svg{display:block;width:100%;height:270px;touch-action:pan-y}.plot text{font:13px Figtree,sans-serif;fill:var(--soft)}
@@ -58,10 +61,10 @@ footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{m
 <div class="top"><span class="name">Europe future climate explorer</span><span class="links"><a href="../index.html" id="up" hidden>Home</a> <a href="#methodology">Methodology</a></span></div>
 <div class="ask"><div class="pick"><label for="q1">Your city</label><input id="q1" role="combobox" aria-expanded="false" aria-controls="o1" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul class="opts" id="o1" role="listbox"></ul></div>
 <fieldset><legend>When, and how much the world has warmed</legend><div class="when" id="when"></div></fieldset></div>
-<div aria-live="polite" style="display:grid;gap:12px"><h1 id="head">Loading climate records…</h1><p id="fit"></p></div>
+<div aria-live="polite" style="display:grid;gap:12px"><h1 id="head" tabindex="-1">Loading climate records…</h1><p id="fit"></p><p id="only" hidden></p></div>
 </div><div class="mapbox"><svg id="map" role="img" aria-labelledby="mapt" preserveAspectRatio="xMidYMid meet"><title id="mapt">Map of the closest climate matches</title><g id="base"></g><g id="marks"></g></svg><svg id="loc" aria-hidden="true"></svg></div></div></header>
 <main>
-<section><div class="wrap"><h2 id="vh"></h2><p id="vp" class="soft" style="margin-top:12px"></p><div class="key" style="margin-top:18px"><span><i style="background:var(--fut)"></i><span id="kn"></span></span><span><i style="background:var(--now)"></i>Climate models from around the world, 20</span></div><div class="votes" id="votes"></div></div></section>
+<section><div class="wrap"><h2 id="vh"></h2><p id="vp" class="soft" style="margin-top:12px"></p><div class="key" style="margin-top:18px"><span><i style="background:var(--fut)"></i><span id="kn"></span></span><span><i style="background:var(--now)"></i>Climate models from around the world, 20</span></div><div class="votes" id="votes"></div><div class="one"><label for="md">See the answer from one model</label><select id="md"></select><p id="mdp"></p></div></div></section>
 <section><div class="wrap"><h2 id="ch"></h2><p id="sub" style="margin-top:12px"></p><div class="figs" id="figs"></div>
 <div class="two"><figure><figcaption>Average daytime high, °C</figcaption><div class="key" id="k1"></div><div class="plot"><svg id="tp" role="img" aria-label="Monthly average daytime high, today and in future"></svg><div class="tip" hidden></div></div></figure>
 <figure><figcaption>Average monthly rainfall, mm</figcaption><div class="key" id="k2"></div><div class="plot"><svg id="rp" role="img" aria-label="Monthly rainfall, today and in future"></svg><div class="tip" hidden></div></div></figure></div>
@@ -81,9 +84,10 @@ const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"
 if (/\/(uk|europe)\/(index\.html)?$/.test(location.pathname)) $('up').hidden = false;   // part of the website, so link to its home page
 const LEVELS = [[2, 'Around 2050', '2°C warmer world'], [3, 'By 2100', '3°C, about today’s path'], [4, 'By 2100', '4°C, can’t be ruled out']];
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-const state = Object.assign({ a: 'Paris', ar: 'France', lv: 2 }, window.claude?.hot?.data || {});
+const state = Object.assign({ a: 'Paris', ar: 'France', lv: 2, md: '' }, window.claude?.hot?.data || {});
 window.claude?.hot?.snapshot?.(() => state);
 $('when').innerHTML = LEVELS.map(([v, t, s]) => `<label><input type="radio" name="lv" id="lv${v * 10}" value="${v}" ${v === state.lv ? 'checked' : ''}><span><b>${t}</b>${s}</span></label>`).join('');
+$('md').innerHTML = '<option value="">All models together</option>' + [['Met Office UKCP18', true], ['Climate models from around the world', false]].map(([t, uk]) => `<optgroup label="${t}">${Climate.MODELS.filter(x => x.uk === uk).map(x => `<option value="${x.id}">${x.name}</option>`).join('')}</optgroup>`).join('');
 let S, P, map, view, turn = 0;
 const xy = (lon, lat) => [map.tr[0] + map.k * lon * Math.PI / 180, map.tr[1] - map.k * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
 const get = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); });
@@ -98,11 +102,12 @@ function combo(input, list, items, pick) {
   const show = () => { list.innerHTML = hits.map((p, i) => `<li role="option" id="${list.id}-${i}" aria-selected="${i === at}">${esc(p.n)} <span class="soft">${esc(p.r)}</span></li>`).join(''); input.setAttribute('aria-expanded', !!hits.length); hits.length ? input.setAttribute('aria-activedescendant', `${list.id}-${at}`) : input.removeAttribute('aria-activedescendant'); };
   const close = () => { hits = []; show(); }, choose = p => { close(); pick(p); if (matchMedia('(pointer:coarse)').matches) { input.blur(); if (innerWidth <= 860) document.querySelector('fieldset').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } };
   input.addEventListener('focus', () => input.select());
+  input.addEventListener('click', () => { if (input.value === state.a) input.select(); });   // so that typing replaces the chosen town
   input.addEventListener('input', () => { const q = input.value.trim().toLowerCase(); at = 0; const all = items(); hits = q ? [...all.filter(p => p.n.toLowerCase().startsWith(q)), ...all.filter(p => p.n.toLowerCase().indexOf(q) > 0)].slice(0, 8) : []; show(); });
   input.addEventListener('keydown', e => { if (!hits.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { at = (at + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; show(); e.preventDefault(); } else if (e.key === 'Enter') { choose(hits[at]); e.preventDefault(); } else if (e.key === 'Escape') close(); });
   list.addEventListener('pointerdown', e => e.preventDefault());
   list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) choose(hits[[...list.children].indexOf(li)]); });
-  input.addEventListener('blur', () => { close(); render(); });
+  input.addEventListener('blur', () => { close(); input.value = state.a; });   // no redraw here: it would replace a button while it is being clicked
 }
 
 const poss = n => n + (/s$/.test(n) ? '’' : '’s');
@@ -116,24 +121,32 @@ function off(mid, m, sd) {
 
 function render() {
   const A = find(state.a, state.ar), home = A, lv = state.lv;
-  const uk = Climate.ukcp(home, lv), runs = [...uk, ...home.w.map(p => { const k = lv - Climate.NOW, now = Climate.today(home); return now.map((v, i) => i < 24 ? v + p[i] / 1000 * k : v * Math.max(1 + p[i] / 1000 * k, .1)); })], mid = Climate.middle(uk), now = Climate.today(home);
-  const best = Climate.closest(mid, home.sd, S, s => km(s, A) < 12), m = best.s, same = km(m, A) < 12, L = LEVELS.find(l => l[0] === lv);
+  const uk = Climate.ukcp(home, lv), runs = [...uk, ...home.w.map(p => { const k = lv - Climate.NOW, now = Climate.today(home); return now.map((v, i) => i < 24 ? v + p[i] / 1000 * k : v * Math.max(1 + p[i] / 1000 * k, .1)); })], now = Climate.today(home);
+  // the answer comes from the middle of the Met Office versions, unless one model has been chosen
+  const list = Climate.models(lv), pick = list.findIndex(x => x.id === state.md), one = list[pick], asked = Climate.MODELS.find(x => x.id === state.md), all = Climate.middle(uk), mid = one ? runs[pick] : all;
+  const isHome = s => km(s, A) < 12, best = Climate.closest(mid, home.sd, S, isHome), m = best.s, same = isHome(m), L = LEVELS.find(l => l[0] === lv);
   $('q1').value = A.n;
-  const when = lv > 2 ? `By 2100 in a ${lv}°C world` : L[1], loose = best.d > 1, n = esc(A.n);
+  const when = one ? `In one model, ${lv > 2 ? `by 2100 in a ${lv}°C world` : L[1].toLowerCase()}` : lv > 2 ? `By 2100 in a ${lv}°C world` : L[1], loose = best.d > 1, n = esc(A.n);
   $('head').textContent = same ? `${when}, ${A.n} would still be closest to its own climate of today` : loose ? `${when}, ${poss(A.n)} closest match is ${full(m)}, but only loosely` : `${when}, ${A.n} could feel most like ${full(m)} does today`;
   const w = runs.map(r => mean(r, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7])), up = mean(mid, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7]);
   $('sub').innerHTML = `Summer days in ${n} would average <span class="strong">${mean(mid, 0, [5, 6, 7]).toFixed(1)}°C</span> at their warmest, up from ${mean(now, 0, [5, 6, 7]).toFixed(1)}°C in 1991–2020.`;
   $('fit').textContent = (best.d < .6 ? 'This is a close match on temperature and rainfall.' : !loose ? 'This is a fair match on temperature and rainfall, not a twin.' : `This is not a good match: ${A.n} would be unlike anywhere we compared. ${off(mid, m, home.sd)}`) + (best.known ? ` ${full(best.known)} is almost as close.` : '');
 
-  // votes, grouped by place
+  const back = '<button class="link" type="button" data-all>Show all models</button>', none = asked && !one ? `${esc(asked.name)} has no data for a ${lv}°C world, so this shows all models together.` : '';
+  $('only').hidden = !asked; $('only').innerHTML = one ? `This is ${esc(one.name)}: one possible future, and no more likely than the others. ${back}` : none;
+  $('md').value = state.md; for (const o of $('md').querySelectorAll('option[value]:not([value=""])')) { const x = Climate.MODELS.find(x => x.id === o.value), ok = list.includes(x); o.disabled = !ok; o.textContent = x.name + (ok ? '' : `, no ${lv}°C data`); }
+  $('mdp').innerHTML = one ? `${same ? `In this model, ${n} would still be closest to its own climate of today.` : `In this model, ${n} would be closest to ${esc(full(m))}${loose ? ', but only loosely' : ''}.`} It is one possible future, and no more likely than the others. <button class="link" type="button" data-map>See it on the map</button>` : none || 'Any one model is one possible future, and no more likely than the others.';
+
+  // votes, grouped by place: always all the models, around the all-models answer
+  const lead = one ? Climate.nearest(all, home.sd, S).s : m, mine = one && m;
   const g = new Map(); runs.forEach((r, i) => { const s = Climate.nearest(r, home.sd, S).s, v = g.get(s) || [0, 0]; v[i < uk.length ? 0 : 1]++; g.set(s, v); });
-  const votes = [...g].map(([s, v]) => [s, v[0] + v[1], v]).sort((a, b) => (b[0] === m) - (a[0] === m) || b[1] - a[1] || b[2][0] - a[2][0]);
-  const near = votes.filter(([s]) => km(s, m) <= 150), nn = near.reduce((t, v) => t + v[1], 0), nu = near.reduce((t, v) => t + v[2][0], 0), where = same ? A.n : m.n;
+  const votes = [...g].map(([s, v]) => [s, v[0] + v[1], v]).sort((a, b) => (b[0] === lead) - (a[0] === lead) || b[1] - a[1] || b[2][0] - a[2][0]);
+  const near = votes.filter(([s]) => km(s, lead) <= 150), nn = near.reduce((t, v) => t + v[1], 0), nu = near.reduce((t, v) => t + v[2][0], 0), where = isHome(lead) ? A.n : lead.n;
   $('vh').textContent = `${nn} of ${runs.length} climate models land in or near ${where}`;
-  $('vp').textContent = `Each dot is one model’s closest match for ${A.n} in a ${lv}°C world. Near means within 150 km. That includes ${nu === uk.length ? `all ${nu}` : `${nu} of the ${uk.length}`} Met Office versions. ${nn >= runs.length * .7 ? 'The models broadly agree.' : 'The models are spread out, so look at the group of places and not only the first.'}`;
+  $('vp').textContent = `Each dot is one model’s closest match for ${A.n} in a ${lv}°C world. Near means within 150 km. That includes ${nu === uk.length ? `all ${nu}` : `${nu} of the ${uk.length}`} Met Office versions. ${nn >= runs.length * .7 ? 'The models broadly agree.' : 'The models are spread out, so look at the group of places and not only the first.'}${one ? ' The ringed dot is the model you chose.' : ''}`;
   $('kn').textContent = `Met Office UKCP18, ${uk.length} versions`;
-  const dots = (n, c) => `<i class="${c}"></i>`.repeat(n), line = (t, v) => `<div><span>${esc(t)}</span><span class="dots" role="img" aria-label="${v[0]} Met Office, ${v[1]} world models">${dots(v[0], 'uk')}${dots(v[1], '')}</span></div>`, rest = votes.slice(7);
-  $('votes').innerHTML = votes.slice(0, 7).map(([s, , v]) => line(full(s), v)).join('') + (rest.length ? line(`${rest.length} other ${rest.length === 1 ? 'place' : 'places'}`, rest.reduce((t, x) => [t[0] + x[2][0], t[1] + x[2][1]], [0, 0])) : '');
+  const dots = (n, c, on) => (on ? `<i class="${c} on"></i>` : '') + `<i class="${c}"></i>`.repeat(n - on), line = (t, v, on) => `<div><span>${esc(t)}</span><span class="dots" role="img" aria-label="${v[0]} Met Office, ${v[1]} world models${on ? ', including the model you chose' : ''}">${dots(v[0], 'uk', on && one.uk)}${dots(v[1], '', on && !one.uk)}</span></div>`, rest = votes.slice(7);
+  $('votes').innerHTML = votes.slice(0, 7).map(([s, , v]) => line(full(s), v, s === mine)).join('') + (rest.length ? line(`${rest.length} other ${rest.length === 1 ? 'place' : 'places'}`, rest.reduce((t, x) => [t[0] + x[2][0], t[1] + x[2][1]], [0, 0]), rest.some(x => x[0] === mine)) : '');
 
   // map: frame every marker, then draw markers at a constant size on screen
   view = { A, m, same, votes, total: runs.length }; drawMap();
@@ -141,9 +154,9 @@ function render() {
 
   // figures
   $('ch').textContent = `What would change in ${A.n}`;
-  const S4 = Climate.SEASONS, fig = (t, v, s, pct) => { const b = mean(now, v, s), d = c => pct ? (mean(c, v, s) / b - 1) * 100 : mean(c, v, s) - b, r = runs.map(d), [l0, h0] = span(r), x = d(mid), lo = Math.min(l0, x), hi = Math.max(h0, x), f = y => { const q = +y.toFixed(pct ? 0 : 1); return (q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q).toFixed(pct ? 0 : 1); }, u = pct ? '%' : '°C'; const unsure = lo < 0 && hi > 0; return `<div>${t}<strong>${f(x)}${u}</strong><small>Most models: ${f(lo)} to ${f(hi)}${u}.${unsure ? ' They disagree on whether it goes up or down.' : ''}</small></div>`; };
+  const S4 = Climate.SEASONS, fig = (t, v, s, pct) => { const b = mean(now, v, s), d = c => pct ? (mean(c, v, s) / b - 1) * 100 : mean(c, v, s) - b, r = runs.map(d), [l0, h0] = span(r), x = d(mid), lo = one ? l0 : Math.min(l0, x), hi = one ? h0 : Math.max(h0, x), f = y => { const q = +y.toFixed(pct ? 0 : 1); return (q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q).toFixed(pct ? 0 : 1); }, u = pct ? '%' : '°C'; const unsure = lo < 0 && hi > 0; return `<div>${t}<strong>${f(x)}${u}</strong><small>Most models: ${f(lo)} to ${f(hi)}${u}.${unsure ? ' They disagree on whether it goes up or down.' : ''}</small></div>`; };
   $('figs').innerHTML = fig('Summer days', 0, S4[2]) + fig('Winter nights', 1, S4[0]) + fig('Summer rain', 2, S4[2], 1) + fig('Winter rain', 2, S4[0], 1);
-  const futT = `${A.n}, ${lv}°C world`, key = (c, t) => `<span><i style="background:var(--${c})"></i>${esc(t)}</span>`;
+  const futT = `${A.n}, ${lv}°C world${one ? ', one model' : ''}`, key = (c, t) => `<span><i style="background:var(--${c})"></i>${esc(t)}</span>`;
   $('k1').innerHTML = key('now', 'Today') + key('fut', futT) + (same ? '' : `<span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></i>${esc(m.n)} today</span>`);
   $('k2').innerHTML = key('now', 'Today') + key('fut', futT);
   const row = (t, c, v, d) => `<tr><th scope="row">${esc(t)}</th>${MON.map((_, i) => `<td>${c[v * 12 + i].toFixed(d)}</td>`).join('')}</tr>`;
@@ -197,6 +210,8 @@ Promise.all([get('pool.json'), get('cities.json'), get('map.json')]).then(([s, p
   $('base').innerHTML = `<path d="${esc(m.land)}" fill="#2f7a83"/><path d="${esc(m.lines)}" fill="none" stroke="#0d4a54" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
   const [e0, e1] = m.eu; $('loc').setAttribute('viewBox', `${e0[0]} ${e0[1]} ${e1[0] - e0[0]} ${e1[1] - e0[1]}`); $('loc').innerHTML = `<path d="${esc(m.land)}" fill="#5f9aa0"/><rect id="lr" fill="#ffffff26" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
   combo($('q1'), $('o1'), () => P, p => { state.a = p.n; state.ar = p.r; render(); });
+  $('md').addEventListener('change', e => { state.md = e.target.value; render(); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-all]')) { state.md = ''; $('head').focus({ preventScroll: true }); render(); } else if (e.target.closest('[data-map]')) document.querySelector(innerWidth <= 860 ? 'fieldset' : 'header').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); });
   $('when').addEventListener('change', e => { state.lv = +e.target.value; render(); });
   const ro = new ResizeObserver(draw); ro.observe($('tp')); ro.observe($('rp')); const rm = new ResizeObserver(drawMap); rm.observe($('map')); render();
   const page = async () => {              // #methodology shows the methodology in place of the explorer

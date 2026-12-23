@@ -13,6 +13,7 @@ Pick a town, choose a level of global warming, and see which place has that clim
 - `uk/`: 2,566 UK towns and 163 towns in Ireland, matched to 207 UK towns and 766 places in the rest of Europe.
 - `europe/`: 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
 - `pipeline/`: the scripts that make the data files in the other two folders.
+- `tests/`: checks that run before anything is published.
 
 Both apps are design prototypes. 
 
@@ -20,13 +21,33 @@ Both apps are design prototypes.
 
 The repository is a [Quarto](https://quarto.org) site. `index.qmd` is the home page, `_quarto.yml` the menu and settings, and `styles.scss` the look. The apps in `uk/` and `europe/` are plain web files that Quarto copies across unchanged.
 
-After every change to `main`, `.github/workflows/publish.yml` builds the site and publishes it to GitHub Pages.
+After every change to `main`, `.github/workflows/publish.yml` runs the tests, builds the site and publishes it to GitHub Pages. If a test fails, nothing is published and the live site stays as it was.
 
 To see it on your own computer, install Quarto and run:
 
 ```
 quarto preview
 ```
+
+## Tests
+
+| File | What it checks |
+|---|---|
+| `tests/core.test.js` | The matching calculation, against small examples worked out by hand |
+| `tests/data.test.js` | Every town has a complete, plausible record, and the numbers quoted in the text match the data |
+| `tests/results.test.js` | Known answers, such as La Rochelle for London, and the number of loose matches |
+| `tests/site.test.js` | Both apps in Chrome, on a desktop and on phones: search, time, map, methodology and choosing one model |
+
+To run them, install Node 22, Quarto and Chrome, then:
+
+```
+npm ci
+npm test
+quarto render
+npm run test:site
+```
+
+If a change to the data or method is meant to change the answers, check that the new ones make sense, then update `tests/results.test.js` and the methodology.
 
 ## Data
 
@@ -53,7 +74,9 @@ Credit for E-OBS_EU: we acknowledge the E-OBS dataset and the data providers in 
 5. The smallest gap wins. Below 0.6 is a close match, up to 1.0 a fair one, and above 1.0 a loose one.
 6. The closest place always leads. If a better-known place is almost level, the app mentions it as almost as close. Almost level means a gap no more than 0.05 larger, in the same band. Better known means at least 200,000 people and at least twice the population of the closest place.
 
-The shared matching code is `core.js` in each app folder.
+The answer uses all the UKCP18 versions together. People can choose one of the 36 models instead, and the app then says that it is one possible future, no more likely than the others.
+
+The shared matching code is `core.js` in each app folder, and the two copies must stay identical.
 
 ## Rebuild the data
 

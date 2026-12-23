@@ -52,3 +52,9 @@ test('numbers quoted on the pages match the data', () => {
   has('README.md', `${n(uk.homes.length - ie)} UK towns and ${ie} towns in Ireland`);
 });
 test('both apps carry the same methodology', () => assert.equal(text('uk/methodology.html'), text('europe/methodology.html')));
+
+test('the list of models lines up with the data at every level', () => {
+  const h = uk.homes[0], e = europe.homes[0];
+  Climate.LEVELS.forEach((level, k) => { const m = Climate.models(level); assert.equal(m.filter(x => x.uk).length, h.d[k].length); assert.equal(m.filter(x => !x.uk).length, uk.world[0].p.length); assert.equal(m.filter(x => !x.uk).length, e.w.length); assert.deepEqual(m, [...m.filter(x => x.uk), ...m.filter(x => !x.uk)]); });
+  assert.equal(new Set(Climate.MODELS.map(m => m.id)).size, 36); assert.deepEqual(Climate.MODELS.filter(m => !m.levels.includes(4)).map(m => m.id), ['23', '27', '29']);
+});

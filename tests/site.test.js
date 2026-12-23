@@ -61,3 +61,32 @@ for (const a of APPS) {
     await p.locator('#tp').scrollIntoViewIfNeeded(); await p.tap('#tp'); assert.ok(await p.isVisible('.tip'), 'tapping the chart shows its numbers');
   });
 }
+
+const byModel = (p, id) => p.selectOption('#md', id);
+for (const a of APPS) {
+  test(`${a.dir} starts with all models together`, async t => {
+    const p = await app(t, a); assert.equal(await p.inputValue('#md'), ''); assert.ok(!await p.isVisible('#only')); assert.ok(!/one model/i.test(await p.textContent('#head'))); assert.equal(await p.locator('.dots .on').count(), 0);
+  });
+  test(`${a.dir} one chosen model always comes with its caveat, and leaves the count of models alone`, async t => {
+    const p = await app(t, a); await choose(p, a); const all = await p.textContent('#head'), count = await p.textContent('#vh'), dots = await p.locator('.dots i').count();
+    for (const id of ['29', 'CanESM5']) {
+      await byModel(p, id); await headline(p, 'In one model');
+      assert.match(await p.textContent('#only'), /one possible future, and no more likely than the others/); assert.match(await p.textContent('#mdp'), /one possible future, and no more likely than the others/);
+      assert.equal(await p.textContent('#vh'), count); assert.equal(await p.locator('.dots i').count(), dots); assert.equal(await p.locator('.dots .on').count(), 1);
+      assert.equal(await p.locator('.dots .on.uk').count(), id === '29' ? 1 : 0);
+    }
+    await p.click('label:has(#lv30)'); await headline(p, 'In one model, by 2100 in a 3°C world');                                   // kept when the time changes
+    await p.fill('#q1', a.dir === 'uk/' ? 'Cork' : 'Oslo'); await p.click('.opts li'); await headline(p, a.dir === 'uk/' ? 'Cork' : 'Oslo'); assert.match(await p.textContent('#head'), /In one model/);   // and the town
+    await p.click('label:has(#lv20)'); await choose(p, a); await p.click('[data-all]'); await p.waitForFunction(h => document.querySelector('#head').textContent === h, all);
+    assert.equal(await p.inputValue('#md'), ''); assert.ok(!await p.isVisible('#only'));
+  });
+  test(`${a.dir} a model without 4°C data gives way to all models, and says so`, async t => {
+    const p = await app(t, a); await byModel(p, '27'); await headline(p, 'In one model'); await p.click('label:has(#lv40)'); await headline(p, '4°C');
+    assert.ok(!/one model/.test(await p.textContent('#head'))); assert.match(await p.textContent('#only'), /version 27 has no data for a 4°C world, so this shows all models together/); assert.equal(await p.locator('#md option:disabled').count(), 3);
+    await p.click('label:has(#lv20)'); await headline(p, 'In one model');
+  });
+  for (const [w, h] of [[320, 568], [844, 390]]) test(`${a.dir} one model on a ${w} by ${h} phone`, async t => {
+    const p = await app(t, a, phone(w, h)); await byModel(p, 'HadGEM3-GC31-LL'); await headline(p, 'In one model');
+    assert.deepEqual(await outside(p), []); await p.tap('[data-map]'); await p.waitForFunction(() => { const r = document.querySelector('#head').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
+  });
+}
