@@ -14,6 +14,7 @@ Pick a town, choose a level of global warming, and see which place has that clim
 - `europe/`: 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
 - `pipeline/`: the scripts that make the data files in the other two folders.
 - `tests/`: checks that run before anything is published.
+- `visits.js`: counts visits to the website.
 
 Both apps are design prototypes. 
 
@@ -29,6 +30,35 @@ To see it on your own computer, install Quarto and run:
 quarto preview
 ```
 
+## Hosting and traffic
+
+Checked on 23 December 2026. Limits and prices can change, so follow the links before relying on them.
+
+**What the site can take:** roughly 100,000 visits a month, or about 3,000 a day.
+
+- Opening the UK and Ireland app downloads about 0.4 MB, and the Europe app about 0.5 MB. The estimate allows 1 MB a visit, for people who look at both.
+- GitHub Pages has a [soft limit of 100 GB of downloads a month](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Past that, GitHub may be unable to serve the site, or may email with suggestions. The published site can be up to 1 GB, and it is now about 10 MB.
+- GitHub Pages is not meant for online shops or other mainly commercial sites.
+
+**Why it copes well:** the matching runs in each visitor's own browser, so there is no server or database to overload. The likeliest problem is a sudden spike, such as a news story.
+
+**Keeping it that way:**
+
+- Keep downloads small. Each visitor should load only the data for their area, as the UK app does with `uk/cells/`. This matters most if many more European towns are added.
+- If traffic gets near the limit, the same files can move to another host. On Cloudflare Pages, [requests for files like these are free and unlimited](https://developers.cloudflare.com/pages/functions/pricing/).
+- A web address of its own would keep links working after a move. Set it up before sharing the site widely.
+
+## Counting visits
+
+`visits.js` counts visits to the home page and both apps with [GoatCounter](https://www.goatcounter.com). It is free for reasonable public use, uses no cookies, and says it needs no GDPR notice.
+
+Counting is off until `CODE` in `visits.js` is filled in. For `example.goatcounter.com`, the code is `example`. It is not a secret, but never put the account's password in this repository.
+
+- The figures are at the GoatCounter address, after signing in.
+- To leave out your own visits, open the site once in each browser you use with `#toggle-goatcounter` at the end of the address.
+- Some ad blockers stop the counting, so the real number of visits is a little higher.
+- As a guide to the hosting limit, 100,000 visits a month is the point to act on.
+
 ## Tests
 
 | File | What it checks |
@@ -36,7 +66,7 @@ quarto preview
 | `tests/core.test.js` | The matching calculation, against small examples worked out by hand |
 | `tests/data.test.js` | Every town has a complete, plausible record, and the numbers quoted in the text match the data |
 | `tests/results.test.js` | Known answers, such as La Rochelle for London, and the number of loose matches |
-| `tests/site.test.js` | Both apps in Chrome, on a desktop and on phones: search, time, map, methodology and choosing one model |
+| `tests/site.test.js` | Both apps in Chrome, on a desktop and on phones: search, time, map, methodology, choosing one model and counting visits |
 
 To run them, install Node 22, Quarto and Chrome, then:
 

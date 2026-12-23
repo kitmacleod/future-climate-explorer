@@ -81,7 +81,7 @@ footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{m
 <script src="core.js"></script>
 <script>{
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
-if (/\/(uk|europe)\/(index\.html)?$/.test(location.pathname)) $('up').hidden = false;   // part of the website, so link to its home page
+if (/\/(uk|europe)\/(index\.html)?$/.test(location.pathname)) { $('up').hidden = false; document.head.append(Object.assign(document.createElement('script'), { src: '../visits.js' })); }   // part of the website: link to its home page and count the visit
 const LEVELS = [[2, 'Around 2050', '2°C warmer world'], [3, 'By 2100', '3°C, about today’s path'], [4, 'By 2100', '4°C, can’t be ruled out']];
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const state = Object.assign({ a: 'Paris', ar: 'France', lv: 2, md: '' }, window.claude?.hot?.data || {});

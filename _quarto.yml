@@ -6,6 +6,7 @@ project:
   resources:
     - uk
     - europe
+    - visits.js
 
 website:
   title: "Future climate explorer"
@@ -30,3 +31,5 @@ format:
     theme: [cosmo, styles.scss]
     toc: false
     lang: en-GB
+    include-after-body:
+      text: <script src="visits.js"></script>

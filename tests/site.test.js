@@ -90,3 +90,14 @@ for (const a of APPS) {
     assert.deepEqual(await outside(p), []); await p.tap('[data-map]'); await p.waitForFunction(() => { const r = document.querySelector('#head').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; });
   });
 }
+
+for (const dir of ['', 'uk/', 'europe/', 'uk/index.html']) test(`${dir || 'home'} counts a visit once a GoatCounter code is set, and not before`, async t => {
+  const context = await browser.newContext(), page = await context.newPage(), asked = []; t.after(() => context.close());
+  let code = ''; const file = fs.readFileSync(path.join(root, '_site/visits.js'), 'utf8');
+  await page.route(u => u.origin !== origin, r => { if (r.request().url().includes('gc.zgo.at')) asked.push(r.request().url()); return r.abort(); });
+  await page.route('**/visits.js', r => r.fulfill({ contentType: 'text/javascript', body: file.replace(/CODE = '.*?'/, `CODE = '${code}'`) }));
+  await page.goto(origin + BASE + dir); assert.deepEqual(asked, []);
+  code = 'example'; await page.reload(); await page.waitForSelector('script[data-goatcounter]', { state: 'attached' });
+  assert.equal(await page.getAttribute('script[data-goatcounter]', 'data-goatcounter'), 'https://example.goatcounter.com/count');
+  assert.equal(await page.evaluate(() => window.goatcounter.path), BASE + dir.replace('index.html', '')); assert.deepEqual(asked, ['https://gc.zgo.at/count.js']);
+});
