@@ -31,7 +31,7 @@ def world(m,y,x):
 out=[]
 for a,r in H:
     j=np.unravel_index(np.hypot(gla-a[2],(glo-a[3])*np.cos(np.radians(a[2]))).argmin(),gla.shape); z=X[...,j[0],j[1]]   # member,var,level,month
-    d=[[(z[m,:,l]*[[10],[10],[100]]).round().astype(int).ravel().tolist() for m in range(16) if np.isfinite(z[m,:,l]).all()] for l in range(4)]
+    d=[[(z[m,:,l]*[[10],[10],[100]]).round().astype(int).ravel().tolist() for m in range(16) if np.isfinite(z[m,:,l]).all()] for l in (1,2,3)]
     out.append(dict(n=r['n'],r=r['c'],lat=r['lat'],lon=r['lon'],clim=r['clim'],sd=sd(a[2],a[3]).round(3).tolist(),d=d,w=[world(m,a[2],a[3]) for m in M]))
 P=[q for q in map(record,thin([a for a in c if a[1]!='GB'])) if q]
 for f in json.load(open(D+'app/pool.json')):

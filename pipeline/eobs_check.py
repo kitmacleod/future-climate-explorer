@@ -2,6 +2,10 @@
 import json,numpy as np
 D='/home/user/work/'; L=[np.load(D+f'dl/eobs/{v}.npz') for v in('maximum_temperature','minimum_temperature','precipitation_amount')]
 la,lo=L[0]['lat'],L[0]['lon']; G=np.stack([l['clim'] for l in L]); ok=np.isfinite(G).all((0,1)); iy,ix=np.where(ok)
+def before():
+    """1961-1990 normals on the same grid"""
+    return np.stack([np.load(D+f'dl/eobs/{v}_1961.npz')['clim'] for v in('maximum_temperature','minimum_temperature','precipitation_amount')])
+def cell(y,x): return iy[(j:=np.hypot(la[iy]-y,(lo[ix]-x)*np.cos(np.radians(y))).argmin())],ix[j]
 def at(y,x,r=25):
     d=np.hypot(la[iy]-y,(lo[ix]-x)*np.cos(np.radians(y)))*111.2; j=d.argmin(); return (G[:,:,iy[j],ix[j]],d[j]) if d[j]<r else (None,d[j])
 if __name__=='__main__':

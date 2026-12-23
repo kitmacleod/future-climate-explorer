@@ -9,7 +9,7 @@ def ukcp(a):
 H='ukmo-hadobs/data/insitu/MOHC/HadOBS/HadUK-Grid/v1.3.2.ceda/'
 def obs(v):
     a=f'{H}1km/{v}/mon-30y/v20260512/'; b=f'{H}12km/{v}/mon/v20260512/'
-    return [a+f for f in ls(a) if '199101-202012' in f]+[b+f for f in ls(b) if '1991'<=f.split('_')[-1][:4]<='2020']
+    return [a+f for f in ls(a) if '199101-202012' in f or '196101-199012' in f]+[b+f for f in ls(b) if '1991'<=f.split('_')[-1][:4]<='2020']
 def get(p):
     o=OUT+p.rsplit('/',1)[1]
     if os.path.exists(o): return o

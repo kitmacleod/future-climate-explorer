@@ -1,8 +1,8 @@
 # Future climate explorer
 
-Pick a town, choose a level of global warming, and see which place has that climate today.
+Pick a town, choose a level of global warming, and see which place has that climate today. The full method is in `methodology.html`, in each app folder.
 
-- `uk/`: 2,565 UK towns, matched to 207 UK towns and 766 places in the rest of Europe.
+- `uk/`: 2,566 UK towns and 163 towns in Ireland, matched to 207 UK towns and 766 places in the rest of Europe.
 - `europe/`: a trial with 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
 - `pipeline/`: the scripts that make the data files in the other two folders.
 
@@ -22,8 +22,8 @@ They also work as static files on GitHub Pages or inside a Quarto site.
 
 | Use | Source | Licence |
 |---|---|---|
-| UK climate today, 1991–2020 | Met Office HadUK-Grid v1.3.2, 1 km and 12 km | Open Government Licence v3.0 |
-| European climate today, 1991–2020 | E-OBS_EU v34.0e, 0.1° (Copernicus Climate Data Store) | CC BY 4.0 |
+| UK climate, 1991–2020 and 1961–1990 | Met Office HadUK-Grid v1.3.2, 1 km and 12 km | Open Government Licence v3.0 |
+| Climate in Ireland and the rest of Europe, 1991–2020 (and 1961–1990 for Ireland) | E-OBS_EU v34.0e, 0.1° (Copernicus Climate Data Store) | CC BY 4.0 |
 | North Africa, Turkey and Near East today | NOAA GHCN-Daily stations | CC0 |
 | Future change | UKCP18 Regional, 12 km, 16 versions, RCP8.5 at warming levels | Open Government Licence v3.0 |
 | Second opinion | 20 CMIP6 global models | See each model's terms |
@@ -51,4 +51,4 @@ The scripts expect to live in `/home/user/work/src`, with downloads in `/home/us
 
 CEDA downloads (`ceda.py`, `regional_eur.py`) need a free CEDA account, and `eobs.py` needs a free Climate Data Store account with the E-OBS licence accepted. The scripts expect something else, such as a proxy, to add the login headers. Never commit a key.
 
-Rough order: `ghcn.py`, `cmip.py`, `cities.py`, `cities.py south`, `ceda.py`, `build.py`, `eobs.py`, `eobs_norm.py` (once per variable), `pool_eobs.py`, then for Europe `regional_eur.py`, `cmip_eur.py`, `map_europe.js` and `europe_build.py`. Run `pops.py` last: it adds the populations used to mention better-known places that are almost as close. Not included: the lists that `ghcn.py`, `cmip.py` and `build.py` read (NOAA station lists, the CMIP6 catalogue and the Climate Data Portal extract).
+Rough order: `ghcn.py`, `cmip.py`, `cities.py`, `cities.py south`, `ceda.py`, `eobs.py`, `eobs_norm.py` (once per variable, then again with `1961` for 1961–1990), `cmip_eur.py`, `build.py`, `pool_eobs.py`, `map.js`, then for Europe `regional_eur.py`, `map_europe.js` and `europe_build.py`. `methodology.py` writes the methodology page. Run `pops.py` last: it adds the populations used to mention better-known places that are almost as close. Not included: the lists that `ghcn.py`, `cmip.py` and `build.py` read (NOAA station lists, the CMIP6 catalogue and the Climate Data Portal extract).

@@ -16,11 +16,11 @@ def changes():
     """-> member, level, var, month, y, x"""
     with cf.ProcessPoolExecutor(3) as ex: r=list(ex.map(one,[(m,v) for m in MEM for v in VAR]))
     return np.array(r).reshape(16,3,4,12,112,82).swapaxes(1,2)
-def normals():
-    """1 km 1991-2020 normals -> var,month,y,x ; lat ; lon ; first projection coordinates"""
+def normals(period='199101-202012'):
+    """1 km 30-year normals -> var,month,y,x ; lat ; lon ; first projection coordinates"""
     o=[]
     for v in ('tasmax','tasmin','rainfall'):
-        with xr.open_dataset(glob.glob(f'{C}{v}_hadukgrid_uk_1km_mon-30y_199101-202012.nc')[0],decode_times=False) as x:
+        with xr.open_dataset(glob.glob(f'{C}{v}_hadukgrid_uk_1km_mon-30y_{period}.nc')[0],decode_times=False) as x:
             o.append(x[v].values); g=[x[k].values for k in ('latitude','longitude','projection_y_coordinate','projection_x_coordinate')]
     return np.array(o),*g
 def series():
