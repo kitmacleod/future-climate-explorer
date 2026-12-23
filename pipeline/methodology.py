@@ -4,7 +4,7 @@ from regional import GWL
 win=''.join(f'<tr><th scope="row">{m}</th>'+''.join('<td>'+('not used' if y is None else f'{y}–{y+19}')+'</td>' for y in g[1:])+'</tr>\n' for m,g in GWL.items())
 body=f'''<p><a href="#explorer" data-home>Back to the explorer</a></p>
 <h1>Methodology</h1>
-<p>The explorer estimates a town’s climate in a warmer world, then finds the place whose climate today is most like it. This is called a climate analogue. This page covers both the UK and Ireland explorer and the Europe explorer. Both are design prototypes, not Met Office or Copernicus products.</p>
+<p>The explorer estimates a town’s climate in a warmer world, then finds the place whose climate today is most like it. This is called a climate analogue. This page covers both the UK and Ireland explorer and the Europe explorer. Both are design prototypes.</p>
 
 <h2>Warming levels, not dates</h2>
 <p>Results are shown for a world 2°C, 3°C and 4°C warmer than 1850–1900. The dates are a guide to when each level could be reached. They follow the <a href="https://www.theccc.org.uk/wp-content/uploads/2025/10/CCC-letter-to-Minister-Hardy-15-October-2025.pdf">Climate Change Committee’s advice</a> of October 2025: prepare for at least 2°C by 2050, with about 2.5–3°C by 2100 on the current path, and 4°C by 2100 not ruled out.</p>
