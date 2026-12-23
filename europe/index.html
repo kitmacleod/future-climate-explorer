@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Europe future climate explorer</title>
+<meta name="claude:search" content="An interactive explorer of future climate for 58 large European cities. Pick a city and a level of global warming, and a map shows which place in Europe or North Africa has a similar climate today, with charts of monthly temperature and rainfall. Also known as a climate analogue or climate twin tool. Deep teal map with coral markers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2a30);--ink:light-dark(#0c2b31,#eaf4f4);--soft:light-dark(#4b666b,#a9c3c6);--line:light-dark(#d3dfe0,#24474e);--panel:light-dark(#eef4f3,#11363d);--now:light-dark(#0080a8,#2fa3c9);--fut:light-dark(#e0452b,#f0603f);--band:#0d4a54;--land:#256b74;--uk:#f3f0e4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Figtree,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:20px;line-height:1.25}p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+section{padding-block:clamp(36px,5vw,68px)}section+section .wrap::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:clamp(36px,5vw,68px)}section+section{padding-top:0}
+.soft{color:var(--soft)}
+/* first screen */
+header{background:var(--band);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0 40px;align-items:stretch}
+.say{padding-block:32px 40px;display:flex;flex-direction:column;gap:20px}
+.name{font-weight:600;font-size:17px}
+label{font-weight:600;display:block;margin-bottom:6px}
+input{width:100%;min-height:48px;font:500 18px Figtree,sans-serif;padding:8px 14px;border-radius:6px;border:1px solid transparent;background:#fff;color:#0c2b31}
+.pick{position:relative;max-width:440px}
+.opts{position:absolute;z-index:5;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--bg);color:var(--ink);border-radius:6px;box-shadow:0 8px 28px #0006;max-height:300px;overflow:auto}
+.opts li{padding:10px 12px;border-radius:4px;cursor:pointer}.opts li[aria-selected=true],.opts li:hover{background:var(--panel)}.opts:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:6px}
+.when{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.when label{margin:0;font-weight:400;cursor:pointer}.when input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.when span{display:block;height:100%;padding:9px 10px;border-radius:6px;background:#ffffff1c;font-size:14px;line-height:1.3}.when b{display:block;font-weight:600;font-size:16px}
+.when input:checked+span{background:#fff;color:#0c2b31}
+:focus-visible,.when input:focus-visible+span{outline:3px solid #ffb3a3;outline-offset:2px}
+h1{font-size:clamp(32px,4.1vw,50px);line-height:1.05}
+.say p{color:#dcebec}.say .strong{color:#fff;font-weight:600}
+#map{--g:calc(max(0px,(100vw - 1240px)/2) + max(16px,4vw));display:block;width:calc(100% + var(--g));margin-right:calc(-1*var(--g));height:100%;min-height:600px;overflow:hidden}
+#map text.pl{font-weight:500;fill:#cfe3e4}
+.mapbox{position:relative;--g:calc(max(0px,(100vw - 1240px)/2) + max(16px,4vw))}#loc{position:absolute;right:calc(16px - var(--g));bottom:16px;width:132px;height:132px;background:#0d4a54;border-radius:6px;box-shadow:0 0 0 1px #ffffff40;overflow:hidden}
+#map text{font-weight:600;font-family:Figtree,sans-serif;fill:#fff;paint-order:stroke;stroke:#0d4a54;stroke-linejoin:round}
+.home text{fill:#fff}
+/* sections */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:28px}
+.votes{display:grid;gap:14px;margin-top:24px}.votes div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 20px;align-items:center}
+.dots{display:flex;flex-wrap:wrap;gap:5px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--now)}.dots .uk{background:var(--fut)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.figs strong{display:block;font:600 clamp(28px,3.4vw,42px)/1.1 "Familjen Grotesk",sans-serif;margin:2px 0 6px}#ext{grid-template-columns:repeat(3,minmax(0,1fr))}#ext strong{font-size:clamp(22px,2.6vw,32px)}.figs small{font-size:14px;color:var(--soft);display:block;line-height:1.45}
+figure{margin:0}figcaption{font-weight:600;margin-bottom:4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--soft);margin-bottom:6px}.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.plot{position:relative}.plot svg{display:block;width:100%;height:270px;touch-action:pan-y}.plot text{font:13px Figtree,sans-serif;fill:var(--soft)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:5px;top:0;width:158px}.tip[hidden]{display:none}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:22px;font-size:20px}details[open]>summary::before{content:"−"}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;width:100%;min-width:560px}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child{text-align:left}
+.limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:28px}.limits p{margin-top:6px}
+footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{margin-block:6px}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.say{padding-bottom:12px}#map{min-height:0;height:470px;width:calc(100% + 2*var(--g));margin-inline:calc(-1*var(--g))}#loc{width:104px;height:104px}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.limits{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#ext{grid-template-columns:minmax(0,1fr);gap:18px}.two{grid-template-columns:minmax(0,1fr)}.when{grid-template-columns:repeat(2,minmax(0,1fr))}.votes div{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="wrap"><div class="say">
+<div class="name">Europe future climate explorer</div>
+<div class="pick"><label for="q1">Your city</label><input id="q1" role="combobox" aria-expanded="false" aria-controls="o1" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul class="opts" id="o1" role="listbox"></ul></div>
+<fieldset><legend>When, and how much the world has warmed</legend><div class="when" id="when"></div></fieldset>
+<div aria-live="polite" style="display:grid;gap:14px"><h1 id="head">Loading climate records…</h1><p id="sub"></p><p id="fit"></p></div>
+</div><div class="mapbox"><svg id="map" role="img" aria-labelledby="mapt" preserveAspectRatio="xMidYMid meet"><title id="mapt">Map of the closest climate matches</title><g id="base"></g><g id="marks"></g></svg><svg id="loc" aria-hidden="true"></svg></div></div></header>
+<main>
+<section><div class="wrap"><h2 id="vh"></h2><p id="vp" class="soft" style="margin-top:12px"></p><div class="key" style="margin-top:18px"><span><i style="background:var(--fut)"></i><span id="kn"></span></span><span><i style="background:var(--now)"></i>Climate models from around the world, 20</span></div><div class="votes" id="votes"></div></div></section>
+<section><div class="wrap"><h2 id="ch"></h2><div class="figs" id="figs"></div>
+<div class="two"><figure><figcaption>Average daytime high, °C</figcaption><div class="key" id="k1"></div><div class="plot"><svg id="tp" role="img" aria-label="Monthly average daytime high, today and in future"></svg><div class="tip" hidden></div></div></figure>
+<figure><figcaption>Average monthly rainfall, mm</figcaption><div class="key" id="k2"></div><div class="plot"><svg id="rp" role="img" aria-label="Monthly rainfall, today and in future"></svg><div class="tip" hidden></div></div></figure></div>
+<details><summary>See the numbers</summary><div class="scroll" id="tab"></div></details></div></section>
+<section><div class="wrap"><h2>What a match can’t tell you</h2><div class="limits">
+<div><h3>It compares averages, not extremes</h3><p>The match uses normal temperatures and rainfall by season. Heatwaves, cloudbursts and droughts do most of the damage.</p></div>
+<div><h3>The rest of the place stays put</h3><p>Day length, soils, hills, buildings and flood defences don’t move. A town with London’s temperatures won’t have homes or services built for them.</p></div>
+<div><h3>It isn’t a forecast for a year</h3><p>These are long-term averages. Any single year can still be cold or wet. Later dates depend most on how much more greenhouse gas the world emits.</p></div></div></div></section>
+</main>
+<footer><div class="wrap"><details><summary>Where the numbers come from</summary>
+<p>This is a trial covering 58 large cities. It is not a Met Office or Copernicus product.</p>
+<ul><li>Today’s climate: E-OBS_EU version 34.0e averages for 1991–2020, on a grid of about 10 km. Matches in North Africa, Turkey and the Near East use weather station records from NOAA’s GHCN-Daily archive. Many of those have only 8 to 20 years of records.</li>
+<li>Future change: the Met Office’s UKCP18 regional projections for Europe at 12 km, in 16 versions. Only 13 can be used at 4°C.</li>
+<li>Second opinion: 20 global models from the international CMIP6 set.</li>
+<li>Matching: average daily high, average daily low and rainfall for four seasons, compared with 1,057 places. Each difference is divided by the normal year-to-year variation in the city.</li>
+<li>Warming levels are measured from 1850–1900. The dates are approximate.</li>
+<li>We acknowledge the <a href="https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-europe">E-OBS_EU dataset</a> (CC BY 4.0) and the data providers in the ECA&amp;D project: Cornes et al. (2018), Journal of Geophysical Research: Atmospheres, 123. Averages were calculated from the original data.</li>
+<li>Contains Met Office data licensed under the Open Government Licence v3.0: UKCP18 Regional Projections, Centre for Environmental Data Analysis.</li>
+<li>Place names: GeoNames. Coastlines: Natural Earth.</li></ul></details></div></footer>
+<script src="core.js"></script>
+<script>{
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const LEVELS = [[1.5, 'Around 2030', '1.5°C warmer world'], [2, 'Around 2050', '2°C warmer world'], [3, 'By 2100', '3°C, about today’s path'], [4, 'By 2100', '4°C, can’t be ruled out']];
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const state = Object.assign({ a: 'Paris', ar: 'France', lv: 2 }, window.claude?.hot?.data || {});
+window.claude?.hot?.snapshot?.(() => state);
+$('when').innerHTML = LEVELS.map(([v, t, s]) => `<label><input type="radio" name="lv" id="lv${v * 10}" value="${v}" ${v === state.lv ? 'checked' : ''}><span><b>${t}</b>${s}</span></label>`).join('');
+let S, P, map, view, turn = 0;
+const xy = (lon, lat) => [map.tr[0] + map.k * lon * Math.PI / 180, map.tr[1] - map.k * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+const get = u => fetch(u).then(r => { if (!r.ok) throw Error(u); return r.json(); });
+const find = (n, r) => P.find(p => p.n === n && p.r === r) || P[0];
+const full = s => `${s.n}, ${s.c}`;
+const km = (a, b) => { const r = Math.PI / 180, h = Math.sin((a.lat - b.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((a.lon - b.lon) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+const span = a => { const s = [...a].sort((x, y) => x - y); return [s[1], s[s.length - 2]]; };   // leaves out the single lowest and highest model
+const mean = (c, v, ms) => ms.reduce((t, m) => t + c[v * 12 + m], 0) / ms.length;
+
+function combo(input, list, items, pick) {
+  let hits = [], at = 0;
+  const show = () => { list.innerHTML = hits.map((p, i) => `<li role="option" id="${list.id}-${i}" aria-selected="${i === at}">${esc(p.n)} <span class="soft">${esc(p.r)}</span></li>`).join(''); input.setAttribute('aria-expanded', !!hits.length); hits.length ? input.setAttribute('aria-activedescendant', `${list.id}-${at}`) : input.removeAttribute('aria-activedescendant'); };
+  const close = () => { hits = []; show(); }, choose = p => { close(); pick(p); };
+  input.addEventListener('focus', () => input.select());
+  input.addEventListener('input', () => { const q = input.value.trim().toLowerCase(); at = 0; const all = items(); hits = q ? [...all.filter(p => p.n.toLowerCase().startsWith(q)), ...all.filter(p => p.n.toLowerCase().indexOf(q) > 0)].slice(0, 8) : []; show(); });
+  input.addEventListener('keydown', e => { if (!hits.length) return; if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { at = (at + (e.key === 'ArrowDown' ? 1 : hits.length - 1)) % hits.length; show(); e.preventDefault(); } else if (e.key === 'Enter') { choose(hits[at]); e.preventDefault(); } else if (e.key === 'Escape') close(); });
+  list.addEventListener('pointerdown', e => e.preventDefault());
+  list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) choose(hits[[...list.children].indexOf(li)]); });
+  input.addEventListener('blur', () => { close(); render(); });
+}
+
+const poss = n => n + (/s$/.test(n) ? '’' : '’s');
+// names the biggest differences between a town's future climate and its loose match
+function off(mid, m, sd) {
+  const f = Climate.features(mid), g = Climate.features(Climate.today(m)), S4 = ['winter', 'spring', 'summer', 'autumn'], z = f.map((x, i) => (x - g[i]) / sd[i]);
+  const say = i => i < 8 ? `${S4[i % 4]} ${i < 4 ? 'days' : 'nights'} ${Math.abs(f[i] - g[i]).toFixed(1)}°C ${f[i] > g[i] ? 'warmer' : 'cooler'}` : `${S4[i % 4]}s ${f[i] > g[i] ? 'wetter' : 'drier'}`;
+  const top = z.map((x, i) => [Math.abs(x), i]).sort((a, b) => b[0] - a[0]).slice(0, 2).map(x => say(x[1]));
+  return `Compared with ${m.n} today, it would have ${top.join(' and ')}.`;
+}
+
+function render() {
+  const A = find(state.a, state.ar), home = A, lv = state.lv;
+  const uk = Climate.ukcp(home, lv), runs = [...uk, ...home.w.map(p => { const k = lv - Climate.NOW, now = Climate.today(home); return now.map((v, i) => i < 24 ? v + p[i] / 1000 * k : v * Math.max(1 + p[i] / 1000 * k, .1)); })], mid = Climate.middle(uk), now = Climate.today(home);
+  const best = Climate.nearest(mid, home.sd, S), m = best.s, same = km(m, A) < 12, L = LEVELS.find(l => l[0] === lv);
+  $('q1').value = A.n;
+  const when = lv > 2 ? `By 2100 in a ${lv}°C world` : L[1], loose = best.d > 1, n = esc(A.n);
+  $('head').textContent = same ? `${when}, ${A.n} would still be closest to its own climate of today` : loose ? `${when}, ${poss(A.n)} closest match is ${full(m)}, but only loosely` : `${when}, ${A.n} could feel most like ${full(m)} does today`;
+  const w = runs.map(r => mean(r, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7])), up = mean(mid, 0, [5, 6, 7]) - mean(now, 0, [5, 6, 7]);
+  $('sub').innerHTML = `Summer days in ${n} would average <span class="strong">${mean(mid, 0, [5, 6, 7]).toFixed(1)}°C</span> at their warmest, up from ${mean(now, 0, [5, 6, 7]).toFixed(1)}°C in 1991–2020.`;
+  $('fit').textContent = (best.d < .6 ? 'This is a close match on temperature and rainfall.' : !loose ? 'This is a fair match on temperature and rainfall, not a twin.' : `This is not a good match: ${A.n} would be unlike anywhere we compared. ${off(mid, m, home.sd)}`);
+
+  // votes, grouped by place
+  const g = new Map(); runs.forEach((r, i) => { const s = Climate.nearest(r, home.sd, S).s, v = g.get(s) || [0, 0]; v[i < uk.length ? 0 : 1]++; g.set(s, v); });
+  const votes = [...g].map(([s, v]) => [s, v[0] + v[1], v]).sort((a, b) => (b[0] === m) - (a[0] === m) || b[1] - a[1] || b[2][0] - a[2][0]);
+  const near = votes.filter(([s]) => km(s, m) <= 150), nn = near.reduce((t, v) => t + v[1], 0), nu = near.reduce((t, v) => t + v[2][0], 0), where = same ? A.n : m.n;
+  $('vh').textContent = `${nn} of ${runs.length} climate models land in or near ${where}`;
+  $('vp').textContent = `Each dot is one model’s closest match for ${A.n} in a ${lv}°C world. Near means within 150 km. That includes ${nu === uk.length ? `all ${nu}` : `${nu} of the ${uk.length}`} Met Office versions. ${nn >= runs.length * .7 ? 'The models broadly agree.' : 'The models are spread out, so look at the group of places and not only the first.'}`;
+  $('kn').textContent = `Met Office UKCP18, ${uk.length} versions`;
+  const dots = (n, c) => `<i class="${c}"></i>`.repeat(n), line = (t, v) => `<div><span>${esc(t)}</span><span class="dots" role="img" aria-label="${v[0]} Met Office, ${v[1]} world models">${dots(v[0], 'uk')}${dots(v[1], '')}</span></div>`, rest = votes.slice(7);
+  $('votes').innerHTML = votes.slice(0, 7).map(([s, , v]) => line(full(s), v)).join('') + (rest.length ? line(`${rest.length} other ${rest.length === 1 ? 'place' : 'places'}`, rest.reduce((t, x) => [t[0] + x[2][0], t[1] + x[2][1]], [0, 0])) : '');
+
+  // map: frame every marker, then draw markers at a constant size on screen
+  view = { A, m, same, votes, total: runs.length }; drawMap();
+  $('mapt').textContent = same ? `${A.n} on a map` : `${A.n} and its closest match, ${full(m)}, on a map of Europe`;
+
+  // figures
+  $('ch').textContent = `What would change in ${A.n}`;
+  const S4 = Climate.SEASONS, fig = (t, v, s, pct) => { const b = mean(now, v, s), d = c => pct ? (mean(c, v, s) / b - 1) * 100 : mean(c, v, s) - b, r = runs.map(d), [l0, h0] = span(r), x = d(mid), lo = Math.min(l0, x), hi = Math.max(h0, x), f = y => { const q = +y.toFixed(pct ? 0 : 1); return (q > 0 ? '+' : q < 0 ? '−' : '') + Math.abs(q).toFixed(pct ? 0 : 1); }, u = pct ? '%' : '°C'; const unsure = lo < 0 && hi > 0; return `<div>${t}<strong>${f(x)}${u}</strong><small>Most models: ${f(lo)} to ${f(hi)}${u}.${unsure ? ' They disagree on whether it goes up or down.' : ''}</small></div>`; };
+  $('figs').innerHTML = fig('Summer days', 0, S4[2]) + fig('Winter nights', 1, S4[0]) + fig('Summer rain', 2, S4[2], 1) + fig('Winter rain', 2, S4[0], 1);
+  const futT = `${A.n}, ${lv}°C world`, key = (c, t) => `<span><i style="background:var(--${c})"></i>${esc(t)}</span>`;
+  $('k1').innerHTML = key('now', 'Today') + key('fut', futT) + (same ? '' : `<span><i style="background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px)"></i>${esc(m.n)} today</span>`);
+  $('k2').innerHTML = key('now', 'Today') + key('fut', futT);
+  const row = (t, c, v, d) => `<tr><th scope="row">${esc(t)}</th>${MON.map((_, i) => `<td>${c[v * 12 + i].toFixed(d)}</td>`).join('')}</tr>`;
+  $('tab').innerHTML = `<table><thead><tr><th></th>${MON.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${[['High °C', 0, 1], ['Low °C', 1, 1], ['Rain mm', 2, 0]].map(([t, v, d]) => row(t + ', today', now, v, d) + row(`${t}, ${lv}°C world`, mid, v, d)).join('')}</tbody></table>`;
+  Object.assign(view, { now, mid, runs, match: same ? null : Climate.today(m), mName: m.n }); draw();
+}
+
+let cam, raf;                                // cam: map centre and scale now on screen
+function fly(el, from, to, cw, ch) {
+  const put = c => { cam = c; const w = cw * c[2], h = ch * c[2], x = c[0] - w / 2, y = c[1] - h / 2; el.setAttribute('viewBox', `${x} ${y} ${w} ${h}`); const r = $('lr'); for (const [k, v] of [['x', x], ['y', y], ['width', w], ['height', h]]) r.setAttribute(k, v); };
+  cancelAnimationFrame(raf);
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches || from.every((v, i) => Math.abs(v - to[i]) < 1e-6)) return put(to);
+  const t0 = performance.now(), step = t => { const k = Math.min(1, (t - t0) / 900), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; put(from.map((v, i) => i < 2 ? v + (to[i] - v) * e : v * (to[i] / v) ** e)); if (k < 1) raf = requestAnimationFrame(step); };
+  put(from); raf = requestAnimationFrame(step);
+}
+function drawMap() {
+  const el = $('map'), cw = el.clientWidth, ch = el.clientHeight; if (!view || !cw) return;
+  const { A, m, same, votes, total } = view, a = xy(A.lon, A.lat), b = xy(m.lon, m.lat), pts = [a, b, ...votes.map(([s]) => xy(s.lon, s.lat))];
+  const X = pts.map(p => p[0]), Y = pts.map(p => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+  const u = Math.max((y1 - y0) / (ch - 150), (x1 - x0) / Math.max(cw - 260, 90), 200 / ch), w = cw * u, h = ch * u;   // u: map units per screen pixel
+  const to = [(x0 + x1) / 2, (y0 + y1) / 2, u], [e0, e1] = map.eu, all = [(e0[0] + e1[0]) / 2, (e0[1] + e1[1]) / 2, Math.max((e1[0] - e0[0]) / cw, (e1[1] - e0[1]) / ch)];
+  fly(el, cam || all, to, cw, ch);
+  const dot = (p, r, f, st, sw, t) => `<circle cx="${p[0]}" cy="${p[1]}" r="${r * u}" fill="${f}" stroke="${st}" stroke-width="${sw * u}">${t ? `<title>${esc(t)}</title>` : ''}</circle>`;
+  const lab = (p, t, dy) => { const end = (p[0] - (x0 + x1 - w) / 2) / u > cw - 190; return `<text x="${p[0] + (end ? -17 : 17) * u}" y="${p[1] + dy * u}" text-anchor="${end ? 'end' : 'start'}" style="font-size:${16 * u}px;stroke-width:${4 * u}px">${esc(t)}</text>`; };
+  const down = b[1] >= a[1], near = Math.abs(a[1] - b[1]) < 26 * u ? 12 : 0, cx = (a[0] + b[0]) / 2 - Math.max(30 * u, Math.abs(b[1] - a[1]) * .25);
+  $('marks').innerHTML = votes.filter(([s]) => s !== m).map(([s, c]) => dot(xy(s.lon, s.lat), 4 + 2.2 * Math.sqrt(c), '#ff8a70', '#0d4a54', 1.5, `${full(s)}: ${c} of ${total} models`)).join('')
+    + (same ? '' : `<path d="M${a}Q${cx} ${(a[1] + b[1]) / 2} ${b}" fill="none" stroke="#ff6a4d" stroke-width="${4 * u}" stroke-linecap="round" stroke-dasharray="${u} ${9 * u}"/>` + dot(b, 11, '#ff6a4d', '#fff', 3) + lab(b, full(m), 6 + (down ? near : -near)))
+    + dot(a, 9, '#0d4a54', '#fff', 4) + lab(a, A.n, 6 + (same ? 0 : down ? -near : near));
+}
+
+const tick = (max, n) => { const s = [1, 2, 5, 10, 20, 25, 50, 100, 200].find(s => max / s <= n); return Array.from({ length: Math.floor(max / s) + 1 }, (_, i) => i * s); };
+function draw() {
+  if (!view) return; const { now, mid, runs, match } = view, H = 270, T = 12, B = 26, Lm = 30;
+  for (const [id, v] of [['tp', 0], ['rp', 2]]) {
+    const el = $(id), W = el.clientWidth; if (!W) continue; el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const step = (W - Lm) / 12, X = i => Lm + step * (i + .5), rg = MON.map((_, i) => span(runs.map(r => r[v * 12 + i])));
+    const vals = [...MON.keys()].flatMap(i => [now[v * 12 + i], rg[i][1], match && !v ? match[i] : 0]), max = Math.max(...vals) * 1.05, lo = v ? 0 : Math.min(0, ...MON.flatMap((_, i) => [now[i], rg[i][0], match ? match[i] : 0])) * 1.1, Y = y => T + (H - T - B) * (max - y) / (max - lo);
+    let s = (ts => lo < 0 ? [...ts.slice(1).map(t => -t).filter(t => t >= lo), ...ts] : ts)(tick(max, 5)).map(t => `<line x1="${Lm}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${Lm - 6}" y="${Y(t) + 4}" text-anchor="end">${t}</text>`).join('') + MON.map((m, i) => `<text x="${X(i)}" y="${H - 6}" text-anchor="middle">${W < 420 ? m[0] : m}</text>`).join('');
+    if (!v) { const ln = c => MON.map((_, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(c[i])}`).join('');
+      s += `<path d="${MON.map((_, i) => `${i ? 'L' : 'M'}${X(i)} ${Y(rg[i][1])}`).join('')}${[...MON.keys()].reverse().map(i => `L${X(i)} ${Y(rg[i][0])}`).join('')}Z" fill="var(--fut)" fill-opacity=".2"/>` + (match ? `<path d="${ln(match)}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>` : '') + `<path d="${ln(now)}" fill="none" stroke="var(--now)" stroke-width="2.5"/><path d="${ln(mid)}" fill="none" stroke="var(--fut)" stroke-width="2.5"/>`;
+    } else { const bw = Math.min(step * .36, 16), bar = (x, y, c) => `<path d="M${x} ${Y(0)}V${Y(y) + 3}q0-3 3-3h${bw - 6}q3 0 3 3V${Y(0)}Z" fill="var(--${c})"/>`;
+      s += MON.map((_, i) => bar(X(i) - bw - 1, now[24 + i], 'now') + bar(X(i) + 1, mid[24 + i], 'fut') + `<line x1="${X(i) + 1 + bw / 2}" x2="${X(i) + 1 + bw / 2}" y1="${Y(rg[i][0])}" y2="${Y(rg[i][1])}" stroke="var(--ink)" stroke-width="1.5"/>`).join(''); }
+    el.innerHTML = s + `<line class="cur" y1="${T}" y2="${H - B}" stroke="var(--soft)" visibility="hidden"/>`;
+    const tip = el.nextElementSibling, d = v ? 0 : 1, u = v ? ' mm' : '°C';
+    el.onpointermove = e => { const x = e.clientX - el.getBoundingClientRect().left, i = Math.max(0, Math.min(11, Math.floor((x - Lm) / step))), c = el.querySelector('.cur'); c.setAttribute('x1', X(i)); c.setAttribute('x2', X(i)); c.setAttribute('visibility', 'visible'); tip.hidden = false; tip.textContent = ''; [MON[i], `Today ${now[v * 12 + i].toFixed(d)}${u}`, `Future ${mid[v * 12 + i].toFixed(d)}${u}`, `Most models ${rg[i][0].toFixed(d)}–${rg[i][1].toFixed(d)}`].forEach(t => { const q = document.createElement('div'); q.textContent = t; tip.append(q); }); tip.style.left = Math.max(0, Math.min(W - 158, X(i) + (X(i) > W / 2 ? -170 : 12))) + 'px'; };
+    el.onpointerleave = () => { tip.hidden = true; el.querySelector('.cur').setAttribute('visibility', 'hidden'); };
+  }
+}
+Promise.all([get('pool.json'), get('cities.json'), get('map.json')]).then(([s, p, m]) => {
+  S = s; map = m; P = p;
+  $('base').innerHTML = `<path d="${esc(m.land)}" fill="#2f7a83"/><path d="${esc(m.lines)}" fill="none" stroke="#0d4a54" stroke-width="1.3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  const [e0, e1] = m.eu; $('loc').setAttribute('viewBox', `${e0[0]} ${e0[1]} ${e1[0] - e0[0]} ${e1[1] - e0[1]}`); $('loc').innerHTML = `<path d="${esc(m.land)}" fill="#5f9aa0"/><rect id="lr" fill="#ffffff26" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  combo($('q1'), $('o1'), () => P, p => { state.a = p.n; state.ar = p.r; render(); });
+  $('when').addEventListener('change', e => { state.lv = +e.target.value; render(); });
+  const ro = new ResizeObserver(draw); ro.observe($('tp')); ro.observe($('rp')); const rm = new ResizeObserver(drawMap); rm.observe($('map')); render();
+}).catch(e => { $('head').textContent = 'The climate records didn’t load. Reload the page to try again.'; console.error(e); });
+}</script></body></html>

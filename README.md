@@ -1,0 +1,53 @@
+# Future climate explorer
+
+Pick a town, choose a level of global warming, and see which place has that climate today.
+
+- `uk/`: 2,565 UK towns, matched to 207 UK towns and 766 places in the rest of Europe.
+- `europe/`: a trial with 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
+- `pipeline/`: the scripts that make the data files in the other two folders.
+
+Both apps are design prototypes. They are not Met Office or Copernicus products.
+
+## Run it
+
+The apps are static files with no build step. Serve the repository root and open `/uk/` or `/europe/`:
+
+```
+python3 -m http.server 8000
+```
+
+They also work as static files on GitHub Pages or inside a Quarto site.
+
+## Data
+
+| Use | Source | Licence |
+|---|---|---|
+| UK climate today, 1991–2020 | Met Office HadUK-Grid v1.3.2, 1 km and 12 km | Open Government Licence v3.0 |
+| European climate today, 1991–2020 | E-OBS_EU v34.0e, 0.1° (Copernicus Climate Data Store) | CC BY 4.0 |
+| North Africa, Turkey and Near East today | NOAA GHCN-Daily stations | CC0 |
+| Future change | UKCP18 Regional, 12 km, 16 versions, RCP8.5 at warming levels | Open Government Licence v3.0 |
+| Second opinion | 20 CMIP6 global models | See each model's terms |
+| Hot days and frost (UK) | Met Office Climate Data Portal | Open Government Licence v3.0 |
+| Place names, coastlines | GeoNames, Natural Earth | CC BY 4.0, public domain |
+
+Use E-OBS_EU, not the original E-OBS. The original is limited to non-commercial research and education.
+
+Credit for E-OBS_EU: we acknowledge the E-OBS dataset and the data providers in the ECA&D project. Cornes, R., van der Schrier, G., van den Besselaar, E.J.M. and Jones, P.D. (2018), An Ensemble Version of the E-OBS Temperature and Precipitation Datasets, *Journal of Geophysical Research: Atmospheres*, 123.
+
+## Method
+
+1. Take 1991–2020 monthly averages of daily high, daily low and rainfall for the town.
+2. For each UKCP18 version, add its change for the 20 years when the world reaches the chosen warming level.
+3. Group the middle of the versions into four seasons, giving 12 numbers.
+4. Compare with every other place today. Divide each difference by the town's normal year-to-year variation, and take the root mean square.
+5. The smallest gap wins. Below 0.6 is a close match, up to 1.0 a fair one, and above 1.0 a loose one.
+
+The shared matching code is `core.js` in each app folder.
+
+## Rebuild the data
+
+The scripts expect to live in `/home/user/work/src`, with downloads in `/home/user/work/dl`, working files in `/home/user/work/data` and the UK app in `/home/user/work/app`. They have not been tidied for other locations yet.
+
+CEDA downloads (`ceda.py`, `regional_eur.py`) need a free CEDA account, and `eobs.py` needs a free Climate Data Store account with the E-OBS licence accepted. The scripts expect something else, such as a proxy, to add the login headers. Never commit a key.
+
+Rough order: `ghcn.py`, `cmip.py`, `cities.py`, `cities.py south`, `ceda.py`, `build.py`, `eobs.py`, `eobs_norm.py` (once per variable), `pool_eobs.py`, then for Europe `regional_eur.py`, `cmip_eur.py`, `map_europe.js` and `europe_build.py`. Not included: the lists that `ghcn.py`, `cmip.py` and `build.py` read (NOAA station lists, the CMIP6 catalogue and the Climate Data Portal extract).

@@ -1,0 +1,7 @@
+// Old (4 CHESS-SCAPE versions, 12 km climate) against new (16 UKCP18 versions, 1 km climate) matches for every town
+const fs=require('fs'),load=(d,N)=>{const C=require(d+'/core.js'),r=f=>JSON.parse(fs.readFileSync(d+'/'+f)),cl={};for(let s=0;s<N;s++)for(const c of r(`cells/${s}.json`))cl[c.i]=c;return{C,cl,pool:r('pool.json'),pl:r('places.json'),W:r('world.json')}};
+const O=load('/home/user/work/data/app_prev',24),N=load('/home/user/work/app',48),km=(a,b)=>111.2*Math.hypot(a.lat-b.lat,(a.lon-b.lon)*.6);
+const om=new Map(O.pl.map(p=>[p[0]+p[1]+Math.round(p[2]*10),p]));const big={};
+for(const l of [1.5,2,3,4]){let n=0,far=0,agree=0,good=0,lat=0,w=0;const ni=[0,0];N.pl.forEach((p,k)=>{const q=om.get(p[0]+p[1]+Math.round(p[2]*10));const c={...N.cl[p[4]]};c.clim=c.towns[k];const a=N.C.nearest(N.C.middle(N.C.ukcp(c,l)),c.sd,N.pool),b=N.C.nearest(N.C.middle(N.C.world(N.W,c,p[2],p[3],l)),c.sd,N.pool);w++;good+=a.d<=1;agree+=km(a.s,b.s)<=150;if(!q)return;const oc=O.cl[q[4]],o=O.C.nearest(O.C.middle(O.C.ukcp(oc,l)),oc.sd,O.pool);n++;const d=km(a.s,o.s);far+=d>150;lat+=a.s.lat-o.s.lat;if(p[1]=='Northern Ireland'){ni[0]++;ni[1]+=d>150}if(k<14&&l==2)big[p[0]]=`${o.s.n} -> ${a.s.n} ${a.d.toFixed(2)}`});
+console.log(l,'towns',n,'moved >150km',(far/n).toFixed(2),'mean lat shift',(lat/n).toFixed(2),'NI moved',ni.join('/'),'| regional vs CMIP6 <=150km',(agree/w).toFixed(2),'fair or better',(good/w).toFixed(2))}
+console.log(big);
