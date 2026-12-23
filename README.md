@@ -1,6 +1,14 @@
 # Future climate explorer
 
-Pick a town, choose a level of global warming, and see which place has that climate today. The full method is in `methodology.html`, in each app folder.
+Pick a town, choose a level of global warming, and see which place has that climate today.
+
+**Website: [kitmacleod.github.io/future-climate-explorer](https://kitmacleod.github.io/future-climate-explorer/)**
+
+- [UK and Ireland explorer](https://kitmacleod.github.io/future-climate-explorer/uk/)
+- [Europe trial](https://kitmacleod.github.io/future-climate-explorer/europe/)
+- [Methodology](https://kitmacleod.github.io/future-climate-explorer/uk/methodology.html)
+
+## What is here
 
 - `uk/`: 2,566 UK towns and 163 towns in Ireland, matched to 207 UK towns and 766 places in the rest of Europe.
 - `europe/`: a trial with 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
@@ -12,7 +20,7 @@ Both apps are design prototypes. They are not Met Office or Copernicus products.
 
 The repository is a [Quarto](https://quarto.org) site. `index.qmd` is the home page, `_quarto.yml` the menu and settings, and `styles.scss` the look. The apps in `uk/` and `europe/` are plain web files that Quarto copies across unchanged.
 
-After every change to `main`, `.github/workflows/publish.yml` builds the site. It publishes it once GitHub Pages is turned on, with "GitHub Actions" as the source.
+After every change to `main`, `.github/workflows/publish.yml` builds the site and publishes it to GitHub Pages.
 
 To see it on your own computer, install Quarto and run:
 
