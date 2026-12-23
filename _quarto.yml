@@ -14,7 +14,7 @@ website:
     left:
       - text: "UK and Ireland"
         href: uk/index.html
-      - text: "Europe trial"
+      - text: "Europe"
         href: europe/index.html
       - text: "Methodology"
         href: uk/methodology.html

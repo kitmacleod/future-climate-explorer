@@ -17,7 +17,7 @@ pagetitle: "Future climate explorer"
 ::: {}
 [![](images/europe.png){fig-alt="Map of western Europe. A dotted line links Paris to Toulouse."}](europe/index.html)
 
-## [Europe trial](europe/index.html)
+## [Europe](europe/index.html)
 
 58 large cities, matched to places in Europe, North Africa, Turkey and the Near East. Around 2050, Paris could feel most like Toulouse, France does today.
 :::

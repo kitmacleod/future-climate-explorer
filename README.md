@@ -5,13 +5,13 @@ Pick a town, choose a level of global warming, and see which place has that clim
 **Website: [kitmacleod.github.io/future-climate-explorer](https://kitmacleod.github.io/future-climate-explorer/)**
 
 - [UK and Ireland explorer](https://kitmacleod.github.io/future-climate-explorer/uk/)
-- [Europe trial](https://kitmacleod.github.io/future-climate-explorer/europe/)
+- [Europe explorer](https://kitmacleod.github.io/future-climate-explorer/europe/)
 - [Methodology](https://kitmacleod.github.io/future-climate-explorer/uk/methodology.html)
 
 ## What is here
 
 - `uk/`: 2,566 UK towns and 163 towns in Ireland, matched to 207 UK towns and 766 places in the rest of Europe.
-- `europe/`: a trial with 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
+- `europe/`: 58 large European cities, matched to about 1,060 places in Europe, North Africa, Turkey and the Near East.
 - `pipeline/`: the scripts that make the data files in the other two folders.
 
 Both apps are design prototypes. They are not Met Office or Copernicus products.

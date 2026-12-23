@@ -1,4 +1,4 @@
-"""Europe trial: about 50 large cities. Today = E-OBS_EU 0.1 degree; change = UKCP18 Regional over Europe (16 versions);
+"""Europe explorer: 58 large cities. Today = E-OBS_EU 0.1 degree; change = UKCP18 Regional over Europe (16 versions);
 second opinion = 20 CMIP6 models; matches = towns on the same E-OBS_EU grid, plus North African and Turkish weather stations."""
 import json,pickle,sys,numpy as np; sys.path.insert(0,'/home/user/work/src')
 from eobs_check import at,la,lo,iy,ix; from pool_eobs import cities,thin,record,NAME,EN; from regional import MEM,VAR

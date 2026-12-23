@@ -4,7 +4,7 @@
 <style>:root{color-scheme:light dark}body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;background:light-dark(#fff,#0b2a30);color:light-dark(#0c2b31,#eaf4f4)}article{max-width:860px;margin:auto;padding:28px 16px 64px}h1,h2,h3{line-height:1.2}h2{margin-top:40px}a{color:inherit}li{margin-block:6px}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;min-width:560px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #8886}code{overflow-wrap:anywhere}</style></head><body><article>
 <p><a href="#explorer" data-home>Back to the explorer</a></p>
 <h1>Methodology</h1>
-<p>The explorer estimates a town’s climate in a warmer world, then finds the place whose climate today is most like it. This is called a climate analogue. This page covers both the UK and Ireland explorer and the Europe trial. Both are design prototypes, not Met Office or Copernicus products.</p>
+<p>The explorer estimates a town’s climate in a warmer world, then finds the place whose climate today is most like it. This is called a climate analogue. This page covers both the UK and Ireland explorer and the Europe explorer. Both are design prototypes, not Met Office or Copernicus products.</p>
 
 <h2>Warming levels, not dates</h2>
 <p>Results are shown for a world 2°C, 3°C and 4°C warmer than 1850–1900. The dates are a guide to when each level could be reached. They follow the <a href="https://www.theccc.org.uk/wp-content/uploads/2025/10/CCC-letter-to-Minister-Hardy-15-October-2025.pdf">Climate Change Committee’s advice</a> of October 2025: prepare for at least 2°C by 2050, with about 2.5–3°C by 2100 on the current path, and 4°C by 2100 not ruled out.</p>
@@ -13,7 +13,7 @@
 <div class="scroll"><table><thead><tr><th>Use</th><th>Dataset</th><th>Licence</th></tr></thead><tbody>
 <tr><th scope="row">UK climate, 1991–2020 and 1961–1990</th><td>Met Office HadUK-Grid v1.3.2, 1 km averages</td><td>Open Government Licence v3.0</td></tr>
 <tr><th scope="row">Climate in Ireland and the rest of Europe</th><td><a href="https://cds.climate.copernicus.eu/datasets/insitu-gridded-observations-europe">E-OBS_EU</a> v34.0e, 0.1° grid (about 10 km)</td><td>CC BY 4.0</td></tr>
-<tr><th scope="row">Climate in North Africa, Turkey and the Near East (Europe trial)</th><td>NOAA GHCN-Daily weather stations</td><td>CC0</td></tr>
+<tr><th scope="row">Climate in North Africa, Turkey and the Near East (Europe explorer)</th><td>NOAA GHCN-Daily weather stations</td><td>CC0</td></tr>
 <tr><th scope="row">Future change</th><td><a href="https://catalogue.ceda.ac.uk/uuid/589211abeb844070a95d061c8cc7f604">UKCP18 Regional</a>, 12 km, 16 versions, RCP8.5</td><td>Open Government Licence v3.0</td></tr>
 <tr><th scope="row">Second opinion</th><td>20 global models from CMIP6, SSP5-8.5</td><td>Set by each modelling centre</td></tr>
 <tr><th scope="row">Hot days and frost (UK only)</th><td>UKCP18 at 12 km, 12 versions, from the Met Office Climate Data Portal</td><td>Open Government Licence v3.0</td></tr>
@@ -51,7 +51,7 @@
 <p><code>gap = √( Σ ((future − other place today) ÷ yearly variation)² ÷ 12 )</code></p>
 <p>A gap of 1 means the two climates differ by about as much as one year normally differs from the next.</p>
 <h3>5. Choosing the match</h3>
-<ul><li>The place with the smallest gap is named. The UK and Ireland explorer compares 973 places: 207 UK towns and 766 elsewhere in Europe. The Europe trial compares 1,057, including 86 in North Africa, Turkey and the Near East.</li>
+<ul><li>The place with the smallest gap is named. The UK and Ireland explorer compares 973 places: 207 UK towns and 766 elsewhere in Europe. The Europe explorer compares 1,057, including 86 in North Africa, Turkey and the Near East.</li>
 <li>Below 0.6 is called a close match, 0.6 to 1.0 a fair match, and above 1.0 a loose one. These limits are a design judgement and have not been tested with users or reviewed by a climate scientist.</li>
 <li>A better-known place is mentioned as “almost as close” if its gap is no more than 0.05 larger, it falls in the same band, and it has at least 200,000 people and twice the population of the named place.</li>
 <li>If the smallest gap is with a place less than 12 km away, the page says the town is still closest to its own climate of today.</li></ul>
