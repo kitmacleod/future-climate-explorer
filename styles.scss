@@ -15,3 +15,14 @@ h1, h2, h3, .navbar-title { font-family: "Familjen Grotesk", "Figtree", sans-ser
 .explorers p { margin-bottom: 8px; }
 .explorers img { width: 100%; aspect-ratio: 15 / 16; object-fit: cover; border-radius: 6px; }
 .explorers h2 { border: 0; margin-top: 12px; font-size: 1.5rem; }
+
+/* Dark version, in the same colours as the apps. It follows the visitor's device setting. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  body, #quarto-content, .nav-footer { background-color: #0b2a30; color: #eaf4f4; }
+  h1, h2, h3, .lead { color: #eaf4f4; }
+  main a, .nav-footer a { color: #8fd0dc; }
+  main a:hover { color: #c5eaf0; }
+  h2 { border-color: #24474e; }
+  .nav-footer, .nav-footer p { color: #a9c3c6; border-color: #24474e; }
+}
