@@ -7,9 +7,16 @@ project:
     - uk
     - europe
     - visits.js
+    - images/social.png
 
 website:
   title: "Future climate explorer"
+  description: "Find the place that has your town or city's future climate today."
+  site-url: https://kitmacleod.github.io/future-climate-explorer
+  open-graph: true
+  twitter-card: true
+  image: images/social.png
+  image-alt: "The home page of Future climate explorer, with a map of the UK and Ireland beside a map of western Europe."
   navbar:
     search: false
     left:
@@ -28,6 +35,7 @@ website:
 
 format:
   html:
+    canonical-url: true
     theme: [cosmo, styles.scss]
     toc: false
     lang: en-GB

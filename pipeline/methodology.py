@@ -75,6 +75,14 @@ body=f'''<p><a href="#explorer" data-home>Back to the explorer</a></p>
 <p><a href="#explorer" data-home>Back to the explorer</a></p>'''
 page=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Methodology: future climate explorer</title>
+<meta name="description" content="How the future climate explorer matches towns and cities to places with a similar climate today: the data, the calculations, the climate models and their limits.">
+<link rel="canonical" href="https://kitmacleod.github.io/future-climate-explorer/uk/methodology.html">
+<meta property="og:title" content="Methodology: future climate explorer">
+<meta property="og:description" content="How the future climate explorer matches towns and cities to places with a similar climate today: the data, the calculations, the climate models and their limits.">
+<meta property="og:site_name" content="Future climate explorer">
+<meta property="og:image" content="https://kitmacleod.github.io/future-climate-explorer/images/social.png">
+<meta property="og:image:alt" content="The home page of Future climate explorer, with a map of the UK and Ireland beside a map of western Europe.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>:root{{color-scheme:light dark}}body{{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;background:light-dark(#fff,#0b2a30);color:light-dark(#0c2b31,#eaf4f4)}}article{{max-width:860px;margin:auto;padding:28px 16px 64px}}h1,h2,h3{{line-height:1.2}}h2{{margin-top:40px}}a{{color:inherit}}li{{margin-block:6px}}.scroll{{overflow-x:auto}}table{{border-collapse:collapse;font-size:14px;min-width:560px}}th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid #8886}}code{{overflow-wrap:anywhere}}</style></head><body><article>
 {body}

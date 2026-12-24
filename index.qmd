@@ -1,6 +1,9 @@
 ---
 title: "Future climate explorer"
 pagetitle: "Future climate explorer"
+image: images/social.png
+image-alt: "The home page of Future climate explorer, with a map of the UK and Ireland beside a map of western Europe."
+description-meta: "Find the place whose climate today is like your town or city's future climate. Interactive climate twin maps for the UK, Ireland and Europe, at different levels of global warming."
 ---
 
 [Which place today has the climate your town or city could have in the future? Pick a town or city and a level of global warming to find out.]{.lead}
