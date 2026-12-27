@@ -31,6 +31,7 @@ website:
         href: https://github.com/kitmacleod/future-climate-explorer
         aria-label: GitHub repository
   page-footer:
+    right: "[Code on GitHub](https://github.com/kitmacleod/future-climate-explorer)"
     left: "Design prototypes. Visits are counted with GoatCounter, without cookies."
 
 format:
