@@ -7,6 +7,7 @@ project:
     - uk
     - europe
     - visits.js
+    - theme.js
     - images/social.png
 
 website:
@@ -40,5 +41,7 @@ format:
     theme: [cosmo, styles.scss]
     toc: false
     lang: en-GB
+    include-in-header:
+      text: <script src="theme.js"></script>
     include-after-body:
       text: <script src="visits.js"></script>

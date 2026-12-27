@@ -101,3 +101,26 @@ for (const dir of ['', 'uk/', 'europe/', 'uk/index.html']) test(`${dir || 'home'
   assert.equal(await page.getAttribute('script[data-goatcounter]', 'data-goatcounter'), 'https://example.goatcounter.com/count');
   assert.equal(await page.evaluate(() => window.goatcounter.path), BASE + dir.replace('index.html', '')); assert.deepEqual(asked, ['https://gc.zgo.at/count.js']);
 });
+
+const theme = p => p.evaluate(() => { const c = getComputedStyle(document.body).backgroundColor; return { 'rgb(255, 255, 255)': 'light', 'rgb(11, 42, 48)': 'dark' }[c] || c; });
+const PAGES = ['', 'uk/', 'europe/', 'uk/methodology.html', 'europe/methodology.html'], button = p => p.locator('.theme-button:visible');
+for (const device of ['light', 'dark']) test(`on a ${device} device, every page starts ${device}, and one choice carries over to them all`, async t => {
+  const other = device === 'dark' ? 'light' : 'dark', p = await open(t, '', { ...DESKTOP, colorScheme: device });
+  for (const u of PAGES) { await p.goto(origin + BASE + u); assert.equal(await theme(p), device, u); assert.equal(await button(p).count(), 1, `${u}: one button`); assert.equal(await button(p).getAttribute('aria-label'), `Switch to ${other} mode`); }
+  await button(p).click(); assert.equal(await theme(p), other);
+  for (const u of PAGES) { await p.goto(origin + BASE + u); assert.equal(await theme(p), other, u); }
+  await button(p).click(); assert.equal(await theme(p), device);
+  await p.emulateMedia({ colorScheme: other }); await p.waitForFunction(o => document.documentElement.dataset.theme === o, other); assert.equal(await theme(p), other);   // and then follows the device again
+});
+test('the light and dark button is also there when an app shows its methodology', async t => {
+  const p = await app(t, APPS[0]); await p.click('.links a[href="#methodology"]'); await p.waitForSelector('#method .theme-button'); assert.equal(await button(p).count(), 1);
+  await button(p).click(); assert.equal(await theme(p), 'dark'); await p.goBack(); await p.waitForSelector('#head', { state: 'visible' }); assert.equal(await theme(p), 'dark');
+});
+for (const [w, h] of [[320, 568], [390, 844], [844, 390]]) test(`the light and dark button fits on a ${w} by ${h} phone`, async t => {
+  const p = await open(t, '', phone(w, h));
+  for (const u of PAGES) {
+    await p.goto(origin + BASE + u); assert.deepEqual(await outside(p), [], u); await p.waitForSelector('.theme-button');
+    const r = await button(p).boundingBox(); assert.ok(r.width >= 40 && r.height >= 40 && r.x + r.width <= w, `${u}: ${JSON.stringify(r)}`);
+    const was = await theme(p); await button(p).tap(); assert.notEqual(await theme(p), was, u);
+  }
+});

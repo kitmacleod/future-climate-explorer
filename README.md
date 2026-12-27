@@ -15,6 +15,7 @@ Pick a town or city, choose a level of global warming, and see which place has t
 - `pipeline/`: the scripts that make the data files in the other two folders.
 - `tests/`: checks that run before anything is published.
 - `visits.js`: counts visits to the website.
+- `theme.js`: the light and dark button on every page. Pages follow the visitor's device until they press it.
 
 Both apps are design prototypes. 
 
@@ -66,7 +67,7 @@ The account's code, `future-climate`, is set in `visits.js`. It is not a secret,
 | `tests/core.test.js` | The matching calculation, against small examples worked out by hand |
 | `tests/data.test.js` | Every town and city has a complete, plausible record, and the numbers quoted in the text match the data |
 | `tests/results.test.js` | Known answers, such as La Rochelle for London, and the number of loose matches |
-| `tests/site.test.js` | Both apps in Chrome, on a desktop and on phones: search, time, map, methodology, choosing one model and counting visits |
+| `tests/site.test.js` | Both apps in Chrome, on a desktop and on phones: search, time, map, methodology, choosing one model, light and dark, and counting visits |
 
 To run them, install Node 22, Quarto and Chrome, then:
 

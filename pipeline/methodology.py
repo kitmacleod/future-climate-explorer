@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0,'/home/user/work/src')
 from regional import GWL
 win=''.join(f'<tr><th scope="row">{m}</th>'+''.join('<td>'+('not used' if y is None else f'{y}–{y+19}')+'</td>' for y in g[1:])+'</tr>\n' for m,g in GWL.items())
-body=f'''<p><a href="#explorer" data-home>Back to the explorer</a></p>
+body=f'''<p class="back"><a href="#explorer" data-home>Back to the explorer</a><span data-theme-slot></span></p>
 <h1>Methodology</h1>
 <p>The explorer estimates a town or city’s climate in a warmer world, then finds the place whose climate today is most like it. This is called a climate analogue. This page covers both the UK and Ireland explorer and the Europe explorer. Both are design prototypes.</p>
 
@@ -84,7 +84,8 @@ page=f'''<!DOCTYPE html>
 <meta property="og:image:alt" content="The home page of Future climate explorer, with a map of the UK and Ireland beside a map of western Europe.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>:root{{color-scheme:light dark}}body{{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;background:light-dark(#fff,#0b2a30);color:light-dark(#0c2b31,#eaf4f4)}}article{{max-width:860px;margin:auto;padding:28px 16px 64px}}h1,h2,h3{{line-height:1.2}}h2{{margin-top:40px}}a{{color:inherit}}li{{margin-block:6px}}.scroll{{overflow-x:auto}}table{{border-collapse:collapse;font-size:14px;min-width:560px}}th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid #8886}}code{{overflow-wrap:anywhere}}</style></head><body><article>
+<script src="../theme.js"></script>
+<style>:root{{color-scheme:light dark}}:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}.back{{display:flex;align-items:center;justify-content:space-between;gap:16px}}body{{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;background:light-dark(#fff,#0b2a30);color:light-dark(#0c2b31,#eaf4f4)}}article{{max-width:860px;margin:auto;padding:28px 16px 64px}}h1,h2,h3{{line-height:1.2}}h2{{margin-top:40px}}a{{color:inherit}}li{{margin-block:6px}}.scroll{{overflow-x:auto}}table{{border-collapse:collapse;font-size:14px;min-width:560px}}th,td{{text-align:left;padding:6px 8px;border-bottom:1px solid #8886}}code{{overflow-wrap:anywhere}}</style></head><body><article>
 {body}
 </article><script>for (const a of document.querySelectorAll('[data-home]')) a.href = './';</script></body></html>
 '''

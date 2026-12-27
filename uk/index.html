@@ -10,6 +10,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive explorer of future climate for towns and cities in the UK and Ireland. Pick a town or city and a level of global warming, and a map shows which place in Britain or Europe has a similar climate today, with charts of monthly temperature and rainfall. Also known as a climate analogue or climate twin tool. Deep teal map with coral markers.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../theme.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Figtree:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b2a30);--ink:light-dark(#0c2b31,#eaf4f4);--soft:light-dark(#4b666b,#a9c3c6);--line:light-dark(#d3dfe0,#24474e);--panel:light-dark(#eef4f3,#11363d);--now:light-dark(#0080a8,#2fa3c9);--fut:light-dark(#e0452b,#f0603f);--band:#0d4a54;--land:#256b74;--uk:#f3f0e4}
@@ -25,7 +26,7 @@ section{padding-block:clamp(36px,5vw,68px)}section+section .wrap::before{content
 header{background:var(--band);color:#fff}
 header .wrap{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:0 40px;align-items:stretch}
 .say{padding-block:28px 40px;display:flex;flex-direction:column;gap:20px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.top{align-items:baseline}.name{font:600 clamp(22px,2.2vw,27px)/1.15 "Familjen Grotesk",Figtree,sans-serif}.links{display:flex;flex:none;gap:18px}.links a{padding-block:8px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px}.top{align-items:baseline}.name{font:600 clamp(22px,2.2vw,27px)/1.15 "Familjen Grotesk",Figtree,sans-serif}.links{display:flex;flex:none;align-items:center;gap:18px}[data-theme-slot]:empty{display:none}.back{display:flex;align-items:center;justify-content:space-between;gap:16px}.links a{padding-block:8px}
 label{font-weight:600;display:block;margin-bottom:6px}
 input{width:100%;min-height:48px;font:500 18px Figtree,sans-serif;padding:8px 14px;border-radius:6px;border:1px solid transparent;background:#fff;color:#0c2b31}
 .ask{display:grid;gap:20px}.pick{position:relative;max-width:340px}
@@ -62,10 +63,10 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 .limits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:28px}.limits p{margin-top:6px}
 footer{padding-bottom:56px}footer ul{padding-left:20px;margin:10px 0}footer li{margin-block:6px}
 @media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}.say{padding-block:24px 4px;gap:20px}.ask{grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px;align-items:start}.when span{font-size:13px}h1{font-size:clamp(25px,4.4vw,34px)}#map{min-height:0;height:min(580px,max(92svh,340px));width:calc(100% + 2*var(--g));margin-inline:calc(-1*var(--g))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.limits{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){#ext{grid-template-columns:minmax(0,1fr);gap:18px}.two,.ask{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:nowrap;align-items:last baseline}.links{flex-direction:column;gap:0;text-align:right}#map{height:clamp(400px,62svh,580px)}.ask{gap:16px}.when{gap:8px}fieldset{scroll-margin-top:12px}.pick{max-width:none}.when span{padding:8px}.when b{font-size:15px}.votes div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#ext{grid-template-columns:minmax(0,1fr);gap:18px}.two,.ask{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:nowrap;align-items:last baseline}.links{display:grid;grid-template-columns:auto auto;justify-content:end;gap:0 10px;text-align:right}.links a[href="#methodology"]{grid-row:2;grid-column:1/-1}#map{height:clamp(400px,62svh,580px)}.ask{gap:16px}.when{gap:8px}fieldset{scroll-margin-top:12px}.pick{max-width:none}.when span{padding:8px}.when b{font-size:15px}.votes div{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="wrap"><div class="say">
-<div class="top"><span class="name">UK and Ireland future climate explorer</span><span class="links"><a href="../index.html" id="up" hidden>Home</a> <a href="#methodology">Methodology</a></span></div>
+<div class="top"><span class="name">UK and Ireland future climate explorer</span><span class="links"><a href="../index.html" id="up" hidden>Home</a> <a href="#methodology">Methodology</a><span data-theme-slot class="small-theme"></span></span></div>
 <div class="ask"><div class="pick"><label for="q1">Your town or city</label><input id="q1" role="combobox" aria-expanded="false" aria-controls="o1" aria-autocomplete="list" autocomplete="off" spellcheck="false"><ul class="opts" id="o1" role="listbox"></ul></div>
 <fieldset><legend>When, and how much the world has warmed</legend><div class="when" id="when"></div></fieldset></div>
 <div aria-live="polite" style="display:grid;gap:12px"><h1 id="head" tabindex="-1">Loading climate records…</h1><p id="fit"></p><p id="only" hidden></p></div>
@@ -223,7 +224,7 @@ Promise.all([get('pool.json'), get('places.json'), get('map.json'), get('world.j
   const ro = new ResizeObserver(draw); ro.observe($('tp')); ro.observe($('rp')); const rm = new ResizeObserver(drawMap); rm.observe($('map')); render();
   const page = async () => {              // #methodology shows the methodology in place of the explorer
     const on = location.hash === '#methodology', el = $('method');
-    if (on && !el.firstChild) try { el.append(...new DOMParser().parseFromString(await fetch('methodology.html').then(r => r.text()), 'text/html').querySelector('article').childNodes); } catch (e) { el.textContent = 'The methodology didn’t load. Reload the page to try again.'; }
+    if (on && !el.firstChild) try { el.append(...new DOMParser().parseFromString(await fetch('methodology.html').then(r => r.text()), 'text/html').querySelector('article').childNodes); window.addThemeButtons?.(); } catch (e) { el.textContent = 'The methodology didn’t load. Reload the page to try again.'; }
     for (const q of document.querySelectorAll('body>header,body>main,body>footer')) q.hidden = on; el.hidden = !on; scrollTo(0, 0);
   };
   addEventListener('hashchange', page); page();
